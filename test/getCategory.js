@@ -52,5 +52,45 @@ test('getCategory', function (t) {
 		});
 	});
 
+	t.test('expected categories', function (st) {
+		forEach({
+			'v12.18.4': 'pre-imports',
+			'v12.19.0': 'imports',
+			'v12.19.1': 'imports',
+			'v12.20.0': 'patterns',
+			'v13.14.0': 'pre-imports',
+			'v14.5.0': 'pre-imports',
+			'v14.6.0': 'imports-dot-segments',
+			'v14.8.0': 'imports-dot-segments',
+			'v14.9.0': 'imports',
+			'v14.12.0': 'imports',
+			'v14.13.0': 'patterns',
+			'v14.18.3': 'patterns',
+			'v14.19.0': 'pattern-trailers',
+			'v15.14.0': 'patterns',
+			'v16.9.1': 'patterns',
+			'v16.10.0': 'pattern-trailers',
+			'v16.13.2': 'pattern-trailers',
+			'v16.14.0': 'pattern-trailers+strict-segments',
+			'v16.20.2': 'pattern-trailers+strict-segments',
+			'v17.0.0': 'pattern-trailers-no-dir-slash-loose-segments',
+			'v17.0.1': 'pattern-trailers-no-dir-slash-loose-segments',
+			'v17.1.0': 'pattern-trailers-no-dir-slash',
+			'v20.18.3': 'pattern-trailers-no-dir-slash',
+			'v20.19.0': 'pattern-trailers-no-dir-slash+module-sync',
+			'v21.7.3': 'pattern-trailers-no-dir-slash',
+			'v22.11.0': 'pattern-trailers-no-dir-slash',
+			'v22.12.0': 'pattern-trailers-no-dir-slash+module-sync',
+			'v24.13.0': 'pattern-trailers-no-dir-slash+module-sync',
+			'v24.14.0': 'subpath-imports-slash',
+			'v25.3.0': 'pattern-trailers-no-dir-slash+module-sync',
+			'v25.4.0': 'subpath-imports-slash'
+		}, function (category, version) {
+			st.equal(getCategory(version), category, version + ' is in category ' + category);
+		});
+
+		st.end();
+	});
+
 	t.end();
 });

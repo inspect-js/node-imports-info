@@ -12,6 +12,8 @@ var patternsCategories = {
 	__proto__: null,
 	patterns: true,
 	'pattern-trailers': true,
+	'pattern-trailers+strict-segments': true,
+	'pattern-trailers-no-dir-slash-loose-segments': true,
 	'pattern-trailers-no-dir-slash': true,
 	'pattern-trailers-no-dir-slash+module-sync': true,
 	'subpath-imports-slash': true
@@ -22,6 +24,8 @@ var patternsCategories = {
 var patternTrailersCategories = {
 	__proto__: null,
 	'pattern-trailers': true,
+	'pattern-trailers+strict-segments': true,
+	'pattern-trailers-no-dir-slash-loose-segments': true,
 	'pattern-trailers-no-dir-slash': true,
 	'pattern-trailers-no-dir-slash+module-sync': true,
 	'subpath-imports-slash': true
@@ -31,9 +35,11 @@ var patternTrailersCategories = {
 /** @type {{ [k in Category | '__proto__']?: k extends '__proto__' ? null : true }} */
 var dirSlashCategories = {
 	__proto__: null,
+	'imports-dot-segments': true,
 	imports: true,
 	patterns: true,
-	'pattern-trailers': true
+	'pattern-trailers': true,
+	'pattern-trailers+strict-segments': true
 };
 
 // Categories that support subpath imports starting with `#/`
@@ -43,9 +49,41 @@ var subpathSlashCategories = {
 	'subpath-imports-slash': true
 };
 
+// Categories whose targets may contain `.` or `..` path segments (rejected in 12.19 and 14.9+)
+/** @type {{ [k in Category | '__proto__']?: k extends '__proto__' ? null : true }} */
+var dotSegmentTargetsCategories = {
+	__proto__: null,
+	'imports-dot-segments': true
+};
+
+// Categories that reject percent-encoded dot segments (eg `%2e`) and case-insensitive `node_modules` segments,
+// in targets and in `*` pattern matches (added in 17.1, backported to 16.14)
+/** @type {{ [k in Category | '__proto__']?: k extends '__proto__' ? null : true }} */
+var strictSegmentsCategories = {
+	__proto__: null,
+	'pattern-trailers+strict-segments': true,
+	'pattern-trailers-no-dir-slash': true,
+	'pattern-trailers-no-dir-slash+module-sync': true,
+	'subpath-imports-slash': true
+};
+
+// Categories where a bare builtin module name (eg `"#x": "fs"`) is a valid target, under `import` only
+// (added in 17.1, backported to 16.14)
+/** @type {{ [k in Category | '__proto__']?: k extends '__proto__' ? null : true }} */
+var builtinTargetsCategories = {
+	__proto__: null,
+	'pattern-trailers+strict-segments': true,
+	'pattern-trailers-no-dir-slash': true,
+	'pattern-trailers-no-dir-slash+module-sync': true,
+	'subpath-imports-slash': true
+};
+
 module.exports = makeGetCategoryFlags(isCategory, {
 	patterns: patternsCategories,
 	patternTrailers: patternTrailersCategories,
 	dirSlash: dirSlashCategories,
-	subpathSlash: subpathSlashCategories
+	subpathSlash: subpathSlashCategories,
+	dotSegmentTargets: dotSegmentTargetsCategories,
+	strictSegments: strictSegmentsCategories,
+	builtinTargets: builtinTargetsCategories
 });

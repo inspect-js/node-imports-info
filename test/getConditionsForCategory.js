@@ -46,14 +46,44 @@ test('getConditionsForCategory', function (t) {
 		'`imports` has the base conditions'
 	);
 	t.deepEqual(
+		getConditionsForCategory('imports-dot-segments'),
+		['import', 'node', 'require', 'default'],
+		'`imports-dot-segments` has the base conditions'
+	);
+	t.deepEqual(
+		getConditionsForCategory('patterns'),
+		['import', 'node', 'require', 'default'],
+		'`patterns` has the base conditions'
+	);
+	t.deepEqual(
 		getConditionsForCategory('pattern-trailers'),
 		['import', 'node-addons', 'node', 'require', 'default'],
 		'`pattern-trailers` adds the `node-addons` condition'
 	);
 	t.deepEqual(
+		getConditionsForCategory('pattern-trailers+strict-segments'),
+		['import', 'node-addons', 'node', 'require', 'default'],
+		'`pattern-trailers+strict-segments` has the `node-addons` condition'
+	);
+	t.deepEqual(
+		getConditionsForCategory('pattern-trailers-no-dir-slash-loose-segments'),
+		['import', 'node-addons', 'node', 'require', 'default'],
+		'`pattern-trailers-no-dir-slash-loose-segments` has the `node-addons` condition'
+	);
+	t.deepEqual(
+		getConditionsForCategory('pattern-trailers-no-dir-slash'),
+		['import', 'node-addons', 'node', 'require', 'default'],
+		'`pattern-trailers-no-dir-slash` has the `node-addons` condition'
+	);
+	t.deepEqual(
 		getConditionsForCategory('pattern-trailers-no-dir-slash+module-sync'),
 		['import', 'node-addons', 'node', 'require', 'module-sync', 'default'],
 		'`pattern-trailers-no-dir-slash+module-sync` adds both `node-addons` and `module-sync`'
+	);
+	t.deepEqual(
+		getConditionsForCategory('subpath-imports-slash'),
+		['import', 'node-addons', 'node', 'require', 'module-sync', 'default'],
+		'`subpath-imports-slash` has both `node-addons` and `module-sync`'
 	);
 
 	t.end();

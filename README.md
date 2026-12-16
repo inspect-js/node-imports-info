@@ -15,17 +15,30 @@ The `imports` field (subpath imports, with specifiers prefixed by `#`) shares mo
 
 ## Categories
  - `pre-imports`: versions that do not support the `imports` field (`< 12.19 || 13 - 14.5`). The field was added in 14.6.0 and backported to 12.19.0, so the 13.x line and 14.0 - 14.5 never received it, despite being newer than 12.19
- - `imports`: the first versions to support the `imports` field, including conditions and trailing-slash folder mappings, but not `*` patterns (`~12.19 || 14.6 - 14.12`)
+ - `imports-dot-segments`: the first versions to support the `imports` field, which did not yet reject `.` / `..` path segments in targets, e.g. `"#x": "./src/../src/x.js"` (`14.6 - 14.8`)
+ - `imports`: support for the `imports` field, including conditions and trailing-slash folder mappings, but not `*` patterns; `.` / `..` target segments are rejected (`~12.19 || 14.9 - 14.12`)
  - `patterns`: support for `*` subpath patterns was added in these versions (`^12.20 || 14.13 - 14.18 || 15.x || 16.0 - 16.9`)
- - `pattern-trailers`: support for “pattern trailers” (a suffix after the `*`) was added in these versions (`^14.19 || 16.10 - 16`)
- - `pattern-trailers-no-dir-slash`: support for trailing-slash folder mappings (ending in `/`) was removed for these versions (`17 - 20.18 || ^21 || 22.0 - 22.11`)
+ - `pattern-trailers`: support for “pattern trailers” (a suffix after the `*`) was added in these versions (`^14.19 || 16.10 - 16.13`)
+ - `pattern-trailers+strict-segments`: these versions additionally reject percent-encoded dot segments and case-insensitive `node_modules` segments, and allow bare builtin module targets under `import` (`16.14 - 16`)
+ - `pattern-trailers-no-dir-slash-loose-segments`: support for trailing-slash folder mappings (ending in `/`) was removed in these versions, which do not yet have strict segment validation or builtin targets (`17.0.x`)
+ - `pattern-trailers-no-dir-slash`: no trailing-slash folder mappings, with strict segment validation and builtin targets (`17.1 - 20.18 || ^21 || 22.0 - 22.11`)
  - `pattern-trailers-no-dir-slash+module-sync`: same syntax support, but the `module-sync` condition was added in these versions (`^20.19 || 22.12 - 24.13 || 25 - 25.3`)
  - `subpath-imports-slash`: these versions support subpath imports keys starting with `#/`, e.g. `"#/*": "./src/*.js"` (`^24.14 || >= 25.4`)
+
+## Flags
+`getCategoryFlags` (and the `flags` property of `getCategoryInfo`) returns an object of booleans:
+ - `patterns`: `*` subpath patterns are supported
+ - `patternTrailers`: a suffix after the `*` in a pattern is supported
+ - `dirSlash`: trailing-slash folder mappings (keys and targets ending in `/`) are supported
+ - `subpathSlash`: keys starting with `#/` are supported
+ - `dotSegmentTargets`: targets may contain `.` or `..` path segments, e.g. `"./src/../src/x.js"`; when `false`, such targets are invalid (`ERR_INVALID_PACKAGE_TARGET`). Lowercase `node_modules` segments are invalid in every category that supports the `imports` field
+ - `strictSegments`: percent-encoded dot segments (e.g. `%2e`, `%2E`, `.%2e`, `%2e%2e`) and case-insensitive `node_modules` segments (e.g. `NODE_MODULES`) are invalid in targets (`ERR_INVALID_PACKAGE_TARGET`) and in the part of a specifier matched by a `*` pattern (`ERR_INVALID_MODULE_SPECIFIER`). When `false`, percent-encoded dots are URL-normalized as dot segments, and non-lowercase `node_modules` is treated as an ordinary directory name
+ - `builtinTargets`: a bare builtin module name (e.g. `"#x": "fs"`) is a valid target, resolving to the builtin module. This applies only to the `import` module system; under `require`, such a target is still an error (`ERR_INVALID_URL_SCHEME`)
 
 ## Entry points
  - `node-imports-info/getCategoriesForRange`: takes a node semver version range; returns an array of categories that overlap it
  - `node-imports-info/getCategory`: takes an optional node semver version (defaults to the current node version); returns the latest category that matches it
- - `node-imports-info/getCategoryFlags`: takes a category; returns an object with boolean flags `{ patterns, patternTrailers, dirSlash, subpathSlash }` indicating which `imports` features are supported
+ - `node-imports-info/getCategoryFlags`: takes a category; returns an object with boolean flags `{ patterns, patternTrailers, dirSlash, subpathSlash, dotSegmentTargets, strictSegments, builtinTargets }` indicating which `imports` features are supported (see [Flags](#flags))
  - `node-imports-info/getConditionsForCategory`: takes a category and an optional `moduleSystem` (`'require'` or `'import'`); returns the array of supported conditions, or `null` if the `imports` field is unsupported
  - `node-imports-info/getCategoryInfo`: takes a category and an optional `moduleSystem`; returns an object with `conditions` and `flags`
  - `node-imports-info/getRange`: takes a category; returns the node semver version range that matches it

@@ -6,6 +6,9 @@ declare namespace getCategoryFlags {
 		patternTrailers: boolean;
 		dirSlash: boolean;
 		subpathSlash: boolean;
+		dotSegmentTargets: boolean;
+		strictSegments: boolean;
+		builtinTargets: boolean;
 	}
 }
 

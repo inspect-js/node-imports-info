@@ -11,6 +11,8 @@ var isCategory = require('./isCategory');
 var nodeAddonsCategories = {
 	__proto__: null,
 	'pattern-trailers': true,
+	'pattern-trailers+strict-segments': true,
+	'pattern-trailers-no-dir-slash-loose-segments': true,
 	'pattern-trailers-no-dir-slash': true,
 	'pattern-trailers-no-dir-slash+module-sync': true,
 	'subpath-imports-slash': true

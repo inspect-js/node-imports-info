@@ -6,6 +6,17 @@ var forEach = require('for-each');
 var getCategoryFlags = require('../getCategoryFlags');
 var getRangePairs = require('../getRangePairs');
 
+/** @type {(keyof import('../getCategoryFlags').CategoryFlags)[]} */
+var flagNames = [
+	'patterns',
+	'patternTrailers',
+	'dirSlash',
+	'subpathSlash',
+	'dotSegmentTargets',
+	'strictSegments',
+	'builtinTargets'
+];
+
 test('getCategoryFlags', function (t) {
 	t['throws'](
 		// @ts-expect-error
@@ -23,22 +34,12 @@ test('getCategoryFlags', function (t) {
 				flags && typeof flags === 'object',
 				'returns an object'
 			);
-			st.ok(
-				'patterns' in flags && typeof flags.patterns === 'boolean',
-				'has boolean patterns flag'
-			);
-			st.ok(
-				'patternTrailers' in flags && typeof flags.patternTrailers === 'boolean',
-				'has boolean patternTrailers flag'
-			);
-			st.ok(
-				'dirSlash' in flags && typeof flags.dirSlash === 'boolean',
-				'has boolean dirSlash flag'
-			);
-			st.ok(
-				'subpathSlash' in flags && typeof flags.subpathSlash === 'boolean',
-				'has boolean subpathSlash flag'
-			);
+			forEach(flagNames, function (flag) {
+				st.ok(
+					flag in flags && typeof flags[flag] === 'boolean',
+					'has boolean ' + flag + ' flag'
+				);
+			});
 
 			if (flags.patternTrailers) {
 				st.ok(flags.patterns, 'patternTrailers implies patterns');
@@ -48,52 +49,115 @@ test('getCategoryFlags', function (t) {
 				st.ok(flags.patternTrailers, 'subpathSlash implies patternTrailers');
 			}
 
+			if (flags.dotSegmentTargets) {
+				st.notOk(flags.strictSegments, 'dotSegmentTargets implies not strictSegments');
+			}
+
+			st.equal(flags.builtinTargets, flags.strictSegments, 'builtinTargets and strictSegments arrived together');
+
 			st.end();
 		});
 	});
 
 	t.test('specific category flags', function (st) {
-		st.deepEqual(
-			getCategoryFlags('pre-imports'),
-			{ patterns: false, patternTrailers: false, dirSlash: false, subpathSlash: false },
-			'pre-imports has no flags'
-		);
+		/** @type {{ [k in import('../types').Category]: import('../getCategoryFlags').CategoryFlags }} */
+		var expected = {
+			'pre-imports': {
+				patterns: false,
+				patternTrailers: false,
+				dirSlash: false,
+				subpathSlash: false,
+				dotSegmentTargets: false,
+				strictSegments: false,
+				builtinTargets: false
+			},
+			'imports-dot-segments': {
+				patterns: false,
+				patternTrailers: false,
+				dirSlash: true,
+				subpathSlash: false,
+				dotSegmentTargets: true,
+				strictSegments: false,
+				builtinTargets: false
+			},
+			imports: {
+				patterns: false,
+				patternTrailers: false,
+				dirSlash: true,
+				subpathSlash: false,
+				dotSegmentTargets: false,
+				strictSegments: false,
+				builtinTargets: false
+			},
+			patterns: {
+				patterns: true,
+				patternTrailers: false,
+				dirSlash: true,
+				subpathSlash: false,
+				dotSegmentTargets: false,
+				strictSegments: false,
+				builtinTargets: false
+			},
+			'pattern-trailers': {
+				patterns: true,
+				patternTrailers: true,
+				dirSlash: true,
+				subpathSlash: false,
+				dotSegmentTargets: false,
+				strictSegments: false,
+				builtinTargets: false
+			},
+			'pattern-trailers+strict-segments': {
+				patterns: true,
+				patternTrailers: true,
+				dirSlash: true,
+				subpathSlash: false,
+				dotSegmentTargets: false,
+				strictSegments: true,
+				builtinTargets: true
+			},
+			'pattern-trailers-no-dir-slash-loose-segments': {
+				patterns: true,
+				patternTrailers: true,
+				dirSlash: false,
+				subpathSlash: false,
+				dotSegmentTargets: false,
+				strictSegments: false,
+				builtinTargets: false
+			},
+			'pattern-trailers-no-dir-slash': {
+				patterns: true,
+				patternTrailers: true,
+				dirSlash: false,
+				subpathSlash: false,
+				dotSegmentTargets: false,
+				strictSegments: true,
+				builtinTargets: true
+			},
+			'pattern-trailers-no-dir-slash+module-sync': {
+				patterns: true,
+				patternTrailers: true,
+				dirSlash: false,
+				subpathSlash: false,
+				dotSegmentTargets: false,
+				strictSegments: true,
+				builtinTargets: true
+			},
+			'subpath-imports-slash': {
+				patterns: true,
+				patternTrailers: true,
+				dirSlash: false,
+				subpathSlash: true,
+				dotSegmentTargets: false,
+				strictSegments: true,
+				builtinTargets: true
+			}
+		};
 
-		st.deepEqual(
-			getCategoryFlags('imports'),
-			{ patterns: false, patternTrailers: false, dirSlash: true, subpathSlash: false },
-			'imports supports directory-slash folder mappings but not patterns'
-		);
-
-		st.deepEqual(
-			getCategoryFlags('patterns'),
-			{ patterns: true, patternTrailers: false, dirSlash: true, subpathSlash: false },
-			'patterns has patterns and dirSlash'
-		);
-
-		st.deepEqual(
-			getCategoryFlags('pattern-trailers'),
-			{ patterns: true, patternTrailers: true, dirSlash: true, subpathSlash: false },
-			'pattern-trailers has patterns, patternTrailers, and dirSlash'
-		);
-
-		st.deepEqual(
-			getCategoryFlags('pattern-trailers-no-dir-slash'),
-			{ patterns: true, patternTrailers: true, dirSlash: false, subpathSlash: false },
-			'pattern-trailers-no-dir-slash has patterns and patternTrailers but not dirSlash'
-		);
-
-		st.deepEqual(
-			getCategoryFlags('pattern-trailers-no-dir-slash+module-sync'),
-			{ patterns: true, patternTrailers: true, dirSlash: false, subpathSlash: false },
-			'pattern-trailers-no-dir-slash+module-sync has the same flags (it differs only in conditions)'
-		);
-
-		st.deepEqual(
-			getCategoryFlags('subpath-imports-slash'),
-			{ patterns: true, patternTrailers: true, dirSlash: false, subpathSlash: true },
-			'subpath-imports-slash has patterns, patternTrailers, and subpathSlash but not dirSlash'
-		);
+		forEach(getRangePairs(), function (pair) {
+			var category = pair[1];
+			st.deepEqual(getCategoryFlags(category), expected[category], 'flags for ' + category + ' are as expected');
+		});
 
 		st.end();
 	});
