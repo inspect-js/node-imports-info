@@ -1,0 +1,237 @@
+'use strict';
+
+var test = require('tape');
+var forEach = require('for-each');
+
+var getFlagsForRange = require('../getFlagsForRange');
+var getCategoriesForRange = require('../getCategoriesForRange');
+var getCategory = require('../getCategory');
+var getCategoryFlags = require('../getCategoryFlags');
+var getRangePairs = require('../getRangePairs');
+
+var boundaryVersions = require('./versions');
+
+/** @type {{ [flag in keyof import('../getCategoryFlags').CategoryFlags]: 'feature' | 'restriction' }} */
+var polarities = {
+	patterns: 'feature',
+	patternTrailers: 'feature',
+	dirSlash: 'feature',
+	subpathSlash: 'feature',
+	dotSegmentTargets: 'feature',
+	strictSegments: 'restriction',
+	builtinTargets: 'feature'
+};
+
+/** @type {(keyof typeof polarities)[]} */
+var flagNames = [
+	'patterns',
+	'patternTrailers',
+	'dirSlash',
+	'subpathSlash',
+	'dotSegmentTargets',
+	'strictSegments',
+	'builtinTargets'
+];
+
+test('getFlagsForRange', function (t) {
+	t['throws'](
+		function () { getFlagsForRange('not a version'); },
+		TypeError,
+		'invalid version range throws'
+	);
+
+	t['throws'](
+		function () { getFlagsForRange('>= 3 < 2'); },
+		RangeError,
+		'a range matching no category throws'
+	);
+
+	t.deepEqual(
+		getFlagsForRange(process.version),
+		getCategoryFlags(getCategory(process.version)),
+		'the current version yields its category flags'
+	);
+
+	forEach(boundaryVersions, function (version) {
+		t.deepEqual(
+			getFlagsForRange(version),
+			getCategoryFlags(getCategory(version)),
+			'boundary version ' + version + ' yields its category flags'
+		);
+	});
+
+	t.test('flag polarities', function (st) {
+		var pairs = getRangePairs();
+
+		forEach(flagNames, function (flag) {
+			var withFlag = pairs.filter(function (pair) { return getCategoryFlags(pair[1])[flag]; });
+			var withoutFlag = pairs.filter(function (pair) { return !getCategoryFlags(pair[1])[flag]; });
+
+			st.ok(withFlag.length > 0 && withoutFlag.length > 0, flag + ': is true in some categories and false in others');
+
+			forEach(withFlag, function (a) {
+				forEach(withoutFlag, function (b) {
+					var range = a[0] + ' || ' + b[0];
+					st.equal(
+						getFlagsForRange(range)[flag],
+						polarities[flag] === 'restriction',
+						flag + ' (' + polarities[flag] + '): ' + a[1] + ' + ' + b[1] + ' yields ' + (polarities[flag] === 'restriction')
+					);
+				});
+			});
+		});
+
+		st.end();
+	});
+
+	t.test('every flag combines across all overlapping categories', function (st) {
+		forEach([
+			'*',
+			'>= 12',
+			'>= 14.6',
+			'^14',
+			'^16',
+			'^17',
+			'>= 18',
+			'12.19 - 16.13'
+		], function (range) {
+			var categoryFlags = getCategoriesForRange(range).map(getCategoryFlags);
+			var flags = getFlagsForRange(range);
+
+			forEach(flagNames, function (flag) {
+				var expected = polarities[flag] === 'feature'
+					? categoryFlags.every(function (f) { return f[flag]; })
+					: categoryFlags.some(function (f) { return f[flag]; });
+				st.equal(flags[flag], expected, range + ': ' + flag + ' is ' + expected);
+			});
+		});
+
+		st.end();
+	});
+
+	t.test('specific ranges', function (st) {
+		/** @type {{ [range: string]: import('../getCategoryFlags').CategoryFlags }} */
+		var expected = {
+			'14.6 - 14.8': {
+				patterns: false,
+				patternTrailers: false,
+				dirSlash: true,
+				subpathSlash: false,
+				dotSegmentTargets: true,
+				strictSegments: false,
+				builtinTargets: false
+			},
+			// spans `imports-dot-segments` (which allows `.`/`..` target segments) and `^16.14 || >= 17.1` (strict segments)
+			'>= 14.6': {
+				patterns: false,
+				patternTrailers: false,
+				dirSlash: false,
+				subpathSlash: false,
+				dotSegmentTargets: false,
+				strictSegments: true,
+				builtinTargets: false
+			},
+			'14.6 - 14.9': {
+				patterns: false,
+				patternTrailers: false,
+				dirSlash: true,
+				subpathSlash: false,
+				dotSegmentTargets: false,
+				strictSegments: false,
+				builtinTargets: false
+			},
+			// spans `patterns`, `pattern-trailers`, and `pattern-trailers+strict-segments`
+			'^16': {
+				patterns: true,
+				patternTrailers: false,
+				dirSlash: true,
+				subpathSlash: false,
+				dotSegmentTargets: false,
+				strictSegments: true,
+				builtinTargets: false
+			},
+			'16.14 - 16': {
+				patterns: true,
+				patternTrailers: true,
+				dirSlash: true,
+				subpathSlash: false,
+				dotSegmentTargets: false,
+				strictSegments: true,
+				builtinTargets: true
+			},
+			// spans 16.14 (strict segments, builtin targets, folder mappings) and 17.0 (none of those)
+			'16.14 - 17.0': {
+				patterns: true,
+				patternTrailers: true,
+				dirSlash: false,
+				subpathSlash: false,
+				dotSegmentTargets: false,
+				strictSegments: true,
+				builtinTargets: false
+			},
+			'17.0.x': {
+				patterns: true,
+				patternTrailers: true,
+				dirSlash: false,
+				subpathSlash: false,
+				dotSegmentTargets: false,
+				strictSegments: false,
+				builtinTargets: false
+			},
+			'^17': {
+				patterns: true,
+				patternTrailers: true,
+				dirSlash: false,
+				subpathSlash: false,
+				dotSegmentTargets: false,
+				strictSegments: true,
+				builtinTargets: false
+			},
+			'>= 17.1': {
+				patterns: true,
+				patternTrailers: true,
+				dirSlash: false,
+				subpathSlash: false,
+				dotSegmentTargets: false,
+				strictSegments: true,
+				builtinTargets: true
+			},
+			'^24.14 || >= 25.4': {
+				patterns: true,
+				patternTrailers: true,
+				dirSlash: false,
+				subpathSlash: true,
+				dotSegmentTargets: false,
+				strictSegments: true,
+				builtinTargets: true
+			},
+			// includes 25.0 - 25.3, which lack `#/` support
+			'>= 24.14': {
+				patterns: true,
+				patternTrailers: true,
+				dirSlash: false,
+				subpathSlash: false,
+				dotSegmentTargets: false,
+				strictSegments: true,
+				builtinTargets: true
+			},
+			'*': {
+				patterns: false,
+				patternTrailers: false,
+				dirSlash: false,
+				subpathSlash: false,
+				dotSegmentTargets: false,
+				strictSegments: true,
+				builtinTargets: false
+			}
+		};
+
+		forEach(expected, function (flags, range) {
+			st.deepEqual(getFlagsForRange(String(range)), flags, 'flags for `' + range + '` are as expected');
+		});
+
+		st.end();
+	});
+
+	t.end();
+});

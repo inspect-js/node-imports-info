@@ -35,12 +35,36 @@ The `imports` field (subpath imports, with specifiers prefixed by `#`) shares mo
  - `strictSegments`: percent-encoded dot segments (e.g. `%2e`, `%2E`, `.%2e`, `%2e%2e`) and case-insensitive `node_modules` segments (e.g. `NODE_MODULES`) are invalid in targets (`ERR_INVALID_PACKAGE_TARGET`) and in the part of a specifier matched by a `*` pattern (`ERR_INVALID_MODULE_SPECIFIER`). When `false`, percent-encoded dots are URL-normalized as dot segments, and non-lowercase `node_modules` is treated as an ordinary directory name
  - `builtinTargets`: a bare builtin module name (e.g. `"#x": "fs"`) is a valid target, resolving to the builtin module. This applies only to the `import` module system; under `require`, such a target is still an error (`ERR_INVALID_URL_SCHEME`)
 
+## Ranges
+A consumer that supports a range of node versions (e.g. its `engines.node`) needs the behavior guaranteed across *every* version in that range. That is not necessarily the behavior of any one category, nor of the oldest or newest: for example, `>= 14.6` includes `14.6 - 14.8`, which allows `.` / `..` target segments, and `^16.14 || >= 17.1`, which reject percent-encoded dot segments.
+
+`getFlagsForRange` combines the flags of every category that overlaps the range, according to each flag’s polarity:
+ - a **feature** flag (`true` is the permissive behavior: something is supported or allowed) is `true` only if it is `true` in every overlapping category, ie, it can be relied on everywhere in the range
+ - a **restriction** flag (`true` is the strict behavior: something is rejected) is `true` if it is `true` in any overlapping category, ie, it must be respected somewhere in the range
+
+| flag | polarity | `true` means |
+| --- | --- | --- |
+| `patterns` | feature | `*` patterns work |
+| `patternTrailers` | feature | pattern trailers work |
+| `dirSlash` | feature | trailing-slash folder mappings work |
+| `subpathSlash` | feature | `#/` keys work |
+| `dotSegmentTargets` | feature | `.` / `..` target segments are allowed |
+| `builtinTargets` | feature | bare builtin targets are allowed (under `import`) |
+| `strictSegments` | restriction | percent-encoded dot segments and case-insensitive `node_modules` segments are rejected |
+
+For example, `getFlagsForRange('>= 14.6')` has `dotSegmentTargets: false` and `strictSegments: true`, and `getFlagsForRange('^16')` has `dirSlash: true` and `strictSegments: true`, but `builtinTargets: false`.
+
+`getConditionsForRange` returns the conditions supported in every overlapping category (narrowed by `moduleSystem`, if given), in the same order as `getConditionsForCategory`. If the range includes any version that does not support the `imports` field at all (`pre-imports`), it returns `null`, since no conditions are honored there; narrow the range first to get the conditions that apply wherever the field is supported.
+
 ## Entry points
  - `node-imports-info/getCategoriesForRange`: takes a node semver version range; returns an array of categories that overlap it
  - `node-imports-info/getCategory`: takes an optional node semver version (defaults to the current node version); returns the latest category that matches it
  - `node-imports-info/getCategoryFlags`: takes a category; returns an object with boolean flags `{ patterns, patternTrailers, dirSlash, subpathSlash, dotSegmentTargets, strictSegments, builtinTargets }` indicating which `imports` features are supported (see [Flags](#flags))
  - `node-imports-info/getConditionsForCategory`: takes a category and an optional `moduleSystem` (`'require'` or `'import'`); returns the array of supported conditions, or `null` if the `imports` field is unsupported
  - `node-imports-info/getCategoryInfo`: takes a category and an optional `moduleSystem`; returns an object with `conditions` and `flags`
+ - `node-imports-info/getFlagsForRange`: takes a node semver version range; returns the same shape as `getCategoryFlags`, with each flag guaranteed across every version in the range (see [Ranges](#ranges)). Throws for an invalid range, or one that matches no category
+ - `node-imports-info/getConditionsForRange`: takes a node semver version range and an optional `moduleSystem`; returns the array of conditions supported in every version in the range, or `null` if any version in it does not support the `imports` field (see [Ranges](#ranges))
+ - `node-imports-info/getInfoForRange`: takes a node semver version range and an optional `moduleSystem`; returns an object with `conditions` and `flags`, like `getCategoryInfo` does for a category
  - `node-imports-info/getRange`: takes a category; returns the node semver version range that matches it
  - `node-imports-info/getRangePairs`: returns an array of entries - each a tuple of “semver range” and “category”
  - `node-imports-info/isCategory`: takes a category; returns true if it’s a known category
