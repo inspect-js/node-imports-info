@@ -1,6 +1,6 @@
 'use strict';
 
-/** @type {import('./ranges.d.ts')} */
+/** @type {typeof import('./ranges.d.ts')} */
 module.exports = {
 	__proto__: null,
 	'^24.14 || >= 25.4': 'subpath-imports-slash', // `#/` allowed in 25.4, backported to 24.14

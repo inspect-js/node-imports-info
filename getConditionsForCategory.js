@@ -37,7 +37,7 @@ var defaultOnlyCategories = {
 	__proto__: null
 };
 
-/** @type {import('./getConditionsForCategory')} */
+/** @type {(category: import('./types').Category, moduleSystem?: 'import' | 'require') => import('./types').Condition[] | null} */
 module.exports = makeGetConditionsForCategory(isCategory, {
 	addonsCategories: nodeAddonsCategories,
 	moduleSyncCategories: moduleSyncCategories,

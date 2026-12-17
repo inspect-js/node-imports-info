@@ -43,7 +43,6 @@ var subpathSlashCategories = {
 	'subpath-imports-slash': true
 };
 
-/** @type {import('./getCategoryFlags')} */
 module.exports = makeGetCategoryFlags(isCategory, {
 	patterns: patternsCategories,
 	patternTrailers: patternTrailersCategories,
