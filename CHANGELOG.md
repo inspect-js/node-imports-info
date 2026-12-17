@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v3.0.0](https://github.com/inspect-js/node-imports-info/compare/v2.0.0...v3.0.0) - 2026-12-17
+
+### Commits
+
+- [New] add `getFlagsForRange`, `getConditionsForRange`, `getInfoForRange` [`c8979ee`](https://github.com/inspect-js/node-imports-info/commit/c8979ee06f6cd1d4bd625eee3b2fa96d0672ab21)
+- [Breaking] add `dotSegmentTargets`, `strictSegments`, `builtinTargets` flags; split categories so flags are homogeneous [`a876314`](https://github.com/inspect-js/node-imports-info/commit/a876314fde07a870bb4aee6592ff82a7a4ffe6af)
+- [Types] use `typeof import()` for JSDoc module types, for TypeScript 7 [`c26a25b`](https://github.com/inspect-js/node-imports-info/commit/c26a25bae2681a1a81d3237df60678a6749409ac)
+- [actions] set least-privilege `cache-mode` [`2d5ade8`](https://github.com/inspect-js/node-imports-info/commit/2d5ade85e853f69f03d8965a6fa1fe99c7e700a1)
+
 ## [v2.0.0](https://github.com/inspect-js/node-imports-info/compare/v1.0.0...v2.0.0) - 2026-06-23
 
 ### Commits
