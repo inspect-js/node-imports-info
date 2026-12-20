@@ -13,7 +13,9 @@ var nodeAddonsCategories = {
 	'pattern-trailers': true,
 	'pattern-trailers+strict-segments': true,
 	'pattern-trailers-no-dir-slash-loose-segments': true,
+	'pattern-trailers-no-dir-slash-node-modules-suffix': true,
 	'pattern-trailers-no-dir-slash': true,
+	'pattern-trailers-no-dir-slash+module-sync-node-modules-suffix': true,
 	'pattern-trailers-no-dir-slash+module-sync': true,
 	'subpath-imports-slash': true
 };
@@ -22,6 +24,7 @@ var nodeAddonsCategories = {
 /** @type {{ [k in Category | '__proto__']?: k extends '__proto__' ? null : true }} */
 var moduleSyncCategories = {
 	__proto__: null,
+	'pattern-trailers-no-dir-slash+module-sync-node-modules-suffix': true,
 	'pattern-trailers-no-dir-slash+module-sync': true,
 	'subpath-imports-slash': true
 };

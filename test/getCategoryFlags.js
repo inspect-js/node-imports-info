@@ -15,6 +15,7 @@ var flagNames = [
 	'dotSegmentTargets',
 	'strictSegments',
 	'builtinTargets',
+	'nodeModulesSuffix',
 	'requireESMFinalization',
 	'bareTargetsFromImporter',
 	'esmMainRequiresPackageJSON'
@@ -50,6 +51,7 @@ test('getCategoryFlags', function (t) {
 
 			if (flags.subpathSlash) {
 				st.ok(flags.patternTrailers, 'subpathSlash implies patternTrailers');
+				st.notOk(flags.nodeModulesSuffix, 'subpathSlash implies not nodeModulesSuffix');
 			}
 
 			if (flags.dotSegmentTargets) {
@@ -86,6 +88,7 @@ test('getCategoryFlags', function (t) {
 				dotSegmentTargets: false,
 				strictSegments: false,
 				builtinTargets: false,
+				nodeModulesSuffix: false,
 				requireESMFinalization: false,
 				bareTargetsFromImporter: false,
 				esmMainRequiresPackageJSON: false
@@ -98,6 +101,7 @@ test('getCategoryFlags', function (t) {
 				dotSegmentTargets: true,
 				strictSegments: false,
 				builtinTargets: false,
+				nodeModulesSuffix: true,
 				requireESMFinalization: true,
 				bareTargetsFromImporter: true,
 				esmMainRequiresPackageJSON: true
@@ -110,6 +114,7 @@ test('getCategoryFlags', function (t) {
 				dotSegmentTargets: false,
 				strictSegments: false,
 				builtinTargets: false,
+				nodeModulesSuffix: true,
 				requireESMFinalization: false,
 				bareTargetsFromImporter: false,
 				esmMainRequiresPackageJSON: false
@@ -122,6 +127,7 @@ test('getCategoryFlags', function (t) {
 				dotSegmentTargets: false,
 				strictSegments: false,
 				builtinTargets: false,
+				nodeModulesSuffix: true,
 				requireESMFinalization: false,
 				bareTargetsFromImporter: false,
 				esmMainRequiresPackageJSON: false
@@ -134,6 +140,7 @@ test('getCategoryFlags', function (t) {
 				dotSegmentTargets: false,
 				strictSegments: false,
 				builtinTargets: false,
+				nodeModulesSuffix: true,
 				requireESMFinalization: false,
 				bareTargetsFromImporter: false,
 				esmMainRequiresPackageJSON: false
@@ -146,6 +153,7 @@ test('getCategoryFlags', function (t) {
 				dotSegmentTargets: false,
 				strictSegments: true,
 				builtinTargets: true,
+				nodeModulesSuffix: true,
 				requireESMFinalization: false,
 				bareTargetsFromImporter: false,
 				esmMainRequiresPackageJSON: false
@@ -158,6 +166,20 @@ test('getCategoryFlags', function (t) {
 				dotSegmentTargets: false,
 				strictSegments: false,
 				builtinTargets: false,
+				nodeModulesSuffix: true,
+				requireESMFinalization: false,
+				bareTargetsFromImporter: false,
+				esmMainRequiresPackageJSON: false
+			},
+			'pattern-trailers-no-dir-slash-node-modules-suffix': {
+				patterns: true,
+				patternTrailers: true,
+				dirSlash: false,
+				subpathSlash: false,
+				dotSegmentTargets: false,
+				strictSegments: true,
+				builtinTargets: true,
+				nodeModulesSuffix: true,
 				requireESMFinalization: false,
 				bareTargetsFromImporter: false,
 				esmMainRequiresPackageJSON: false
@@ -170,6 +192,20 @@ test('getCategoryFlags', function (t) {
 				dotSegmentTargets: false,
 				strictSegments: true,
 				builtinTargets: true,
+				nodeModulesSuffix: false,
+				requireESMFinalization: false,
+				bareTargetsFromImporter: false,
+				esmMainRequiresPackageJSON: false
+			},
+			'pattern-trailers-no-dir-slash+module-sync-node-modules-suffix': {
+				patterns: true,
+				patternTrailers: true,
+				dirSlash: false,
+				subpathSlash: false,
+				dotSegmentTargets: false,
+				strictSegments: true,
+				builtinTargets: true,
+				nodeModulesSuffix: true,
 				requireESMFinalization: false,
 				bareTargetsFromImporter: false,
 				esmMainRequiresPackageJSON: false
@@ -182,6 +218,7 @@ test('getCategoryFlags', function (t) {
 				dotSegmentTargets: false,
 				strictSegments: true,
 				builtinTargets: true,
+				nodeModulesSuffix: false,
 				requireESMFinalization: false,
 				bareTargetsFromImporter: false,
 				esmMainRequiresPackageJSON: false
@@ -194,6 +231,7 @@ test('getCategoryFlags', function (t) {
 				dotSegmentTargets: false,
 				strictSegments: true,
 				builtinTargets: true,
+				nodeModulesSuffix: false,
 				requireESMFinalization: false,
 				bareTargetsFromImporter: false,
 				esmMainRequiresPackageJSON: false

@@ -14,7 +14,9 @@ var patternsCategories = {
 	'pattern-trailers': true,
 	'pattern-trailers+strict-segments': true,
 	'pattern-trailers-no-dir-slash-loose-segments': true,
+	'pattern-trailers-no-dir-slash-node-modules-suffix': true,
 	'pattern-trailers-no-dir-slash': true,
+	'pattern-trailers-no-dir-slash+module-sync-node-modules-suffix': true,
 	'pattern-trailers-no-dir-slash+module-sync': true,
 	'subpath-imports-slash': true
 };
@@ -26,7 +28,9 @@ var patternTrailersCategories = {
 	'pattern-trailers': true,
 	'pattern-trailers+strict-segments': true,
 	'pattern-trailers-no-dir-slash-loose-segments': true,
+	'pattern-trailers-no-dir-slash-node-modules-suffix': true,
 	'pattern-trailers-no-dir-slash': true,
+	'pattern-trailers-no-dir-slash+module-sync-node-modules-suffix': true,
 	'pattern-trailers-no-dir-slash+module-sync': true,
 	'subpath-imports-slash': true
 };
@@ -62,7 +66,9 @@ var dotSegmentTargetsCategories = {
 var strictSegmentsCategories = {
 	__proto__: null,
 	'pattern-trailers+strict-segments': true,
+	'pattern-trailers-no-dir-slash-node-modules-suffix': true,
 	'pattern-trailers-no-dir-slash': true,
+	'pattern-trailers-no-dir-slash+module-sync-node-modules-suffix': true,
 	'pattern-trailers-no-dir-slash+module-sync': true,
 	'subpath-imports-slash': true
 };
@@ -73,9 +79,26 @@ var strictSegmentsCategories = {
 var builtinTargetsCategories = {
 	__proto__: null,
 	'pattern-trailers+strict-segments': true,
+	'pattern-trailers-no-dir-slash-node-modules-suffix': true,
 	'pattern-trailers-no-dir-slash': true,
+	'pattern-trailers-no-dir-slash+module-sync-node-modules-suffix': true,
 	'pattern-trailers-no-dir-slash+module-sync': true,
 	'subpath-imports-slash': true
+};
+
+// Categories whose package scope lookup stops at any directory whose name ends with `node_modules` (eg `foo_node_modules`),
+// not only at a `node_modules` directory (fixed in 21.6, not backported)
+/** @type {{ [k in Category | '__proto__']?: k extends '__proto__' ? null : true }} */
+var nodeModulesSuffixCategories = {
+	__proto__: null,
+	'imports-dot-segments': true,
+	imports: true,
+	patterns: true,
+	'pattern-trailers': true,
+	'pattern-trailers+strict-segments': true,
+	'pattern-trailers-no-dir-slash-loose-segments': true,
+	'pattern-trailers-no-dir-slash-node-modules-suffix': true,
+	'pattern-trailers-no-dir-slash+module-sync-node-modules-suffix': true
 };
 
 // Categories where `require` finalizes an `imports` target with the ESM resolver, as `import` does: only the exact file,
@@ -110,6 +133,7 @@ module.exports = makeGetCategoryFlags(isCategory, {
 	dotSegmentTargets: dotSegmentTargetsCategories,
 	strictSegments: strictSegmentsCategories,
 	builtinTargets: builtinTargetsCategories,
+	nodeModulesSuffix: nodeModulesSuffixCategories,
 	requireESMFinalization: requireESMFinalizationCategories,
 	bareTargetsFromImporter: bareTargetsFromImporterCategories,
 	esmMainRequiresPackageJSON: esmMainRequiresPackageJSONCategories

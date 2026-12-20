@@ -1,8 +1,10 @@
 declare const ranges: {
 	__proto__: null;
 	'^24.14 || >= 25.4': 'subpath-imports-slash';
-	'^20.19 || 22.12 - 24.13 || 25 - 25.3': 'pattern-trailers-no-dir-slash+module-sync';
-	'17.1 - 20.18 || ^21 || 22.0 - 22.11': 'pattern-trailers-no-dir-slash';
+	'22.12 - 24.13 || 25 - 25.3': 'pattern-trailers-no-dir-slash+module-sync';
+	'^20.19': 'pattern-trailers-no-dir-slash+module-sync-node-modules-suffix';
+	'21.6 - 21 || 22.0 - 22.11': 'pattern-trailers-no-dir-slash';
+	'17.1 - 20.18 || 21.0 - 21.5': 'pattern-trailers-no-dir-slash-node-modules-suffix';
 	'17.0.x': 'pattern-trailers-no-dir-slash-loose-segments';
 	'16.14 - 16': 'pattern-trailers+strict-segments';
 	'^14.19 || 16.10 - 16.13': 'pattern-trailers';

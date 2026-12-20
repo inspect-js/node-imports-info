@@ -9,6 +9,7 @@ declare namespace getCategoryFlags {
 		dotSegmentTargets: boolean;
 		strictSegments: boolean;
 		builtinTargets: boolean;
+		nodeModulesSuffix: boolean;
 		requireESMFinalization: boolean;
 		bareTargetsFromImporter: boolean;
 		esmMainRequiresPackageJSON: boolean;
