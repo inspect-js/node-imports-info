@@ -10,7 +10,8 @@ module.exports = {
 	'17.1 - 20.18 || 21.0 - 21.5': 'pattern-trailers-no-dir-slash-node-modules-suffix', // strict segment validation and builtin targets added in 17.1, backported to 16.14
 	'17.0.x': 'pattern-trailers-no-dir-slash-loose-segments', // folder mappings removed in 17.0
 	'16.14 - 16': 'pattern-trailers+strict-segments', // strict segment validation and builtin targets backported to 16.14
-	'^14.19 || 16.10 - 16.13': 'pattern-trailers', // pattern trailers added in 14.19, 16.10
+	'16.10 - 16.13': 'pattern-trailers', // pattern trailers added in 16.10; `$` in a `*` match substituted literally since 16.10, not backported
+	'^14.19': 'pattern-trailers-dollar-expansion', // pattern trailers backported to 14.19
 	'^12.20 || 14.13 - 14.18 || 15.x || 16.0 - 16.9': 'patterns', // `*` patterns added in 12.20, 14.13
 	'~12.19 || 14.9 - 14.12': 'imports', // `.`/`..` target segments rejected in 14.9 (and in 12.19)
 	'14.6 - 14.8': 'imports-dot-segments', // `imports` field added in 14.6, backported to 12.19

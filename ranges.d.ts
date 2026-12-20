@@ -7,7 +7,8 @@ declare const ranges: {
 	'17.1 - 20.18 || 21.0 - 21.5': 'pattern-trailers-no-dir-slash-node-modules-suffix';
 	'17.0.x': 'pattern-trailers-no-dir-slash-loose-segments';
 	'16.14 - 16': 'pattern-trailers+strict-segments';
-	'^14.19 || 16.10 - 16.13': 'pattern-trailers';
+	'16.10 - 16.13': 'pattern-trailers';
+	'^14.19': 'pattern-trailers-dollar-expansion';
 	'^12.20 || 14.13 - 14.18 || 15.x || 16.0 - 16.9': 'patterns';
 	'~12.19 || 14.9 - 14.12': 'imports';
 	'14.6 - 14.8': 'imports-dot-segments';

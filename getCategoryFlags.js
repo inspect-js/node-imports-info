@@ -11,6 +11,7 @@ var isCategory = require('./isCategory');
 var patternsCategories = {
 	__proto__: null,
 	patterns: true,
+	'pattern-trailers-dollar-expansion': true,
 	'pattern-trailers': true,
 	'pattern-trailers+strict-segments': true,
 	'pattern-trailers-no-dir-slash-loose-segments': true,
@@ -25,6 +26,7 @@ var patternsCategories = {
 /** @type {{ [k in Category | '__proto__']?: k extends '__proto__' ? null : true }} */
 var patternTrailersCategories = {
 	__proto__: null,
+	'pattern-trailers-dollar-expansion': true,
 	'pattern-trailers': true,
 	'pattern-trailers+strict-segments': true,
 	'pattern-trailers-no-dir-slash-loose-segments': true,
@@ -42,6 +44,7 @@ var dirSlashCategories = {
 	'imports-dot-segments': true,
 	imports: true,
 	patterns: true,
+	'pattern-trailers-dollar-expansion': true,
 	'pattern-trailers': true,
 	'pattern-trailers+strict-segments': true
 };
@@ -94,11 +97,21 @@ var nodeModulesSuffixCategories = {
 	'imports-dot-segments': true,
 	imports: true,
 	patterns: true,
+	'pattern-trailers-dollar-expansion': true,
 	'pattern-trailers': true,
 	'pattern-trailers+strict-segments': true,
 	'pattern-trailers-no-dir-slash-loose-segments': true,
 	'pattern-trailers-no-dir-slash-node-modules-suffix': true,
 	'pattern-trailers-no-dir-slash+module-sync-node-modules-suffix': true
+};
+
+// Categories that substitute a `*` pattern match with `String.prototype.replace` and a string replacement,
+// so `$$`, `$&`, `` $` ``, and `$'` in the matched part of the specifier are replacement patterns (fixed in 16.10, not backported)
+/** @type {{ [k in Category | '__proto__']?: k extends '__proto__' ? null : true }} */
+var patternDollarExpansionCategories = {
+	__proto__: null,
+	patterns: true,
+	'pattern-trailers-dollar-expansion': true
 };
 
 // Categories where `require` finalizes an `imports` target with the ESM resolver, as `import` does: only the exact file,
@@ -134,6 +147,7 @@ module.exports = makeGetCategoryFlags(isCategory, {
 	strictSegments: strictSegmentsCategories,
 	builtinTargets: builtinTargetsCategories,
 	nodeModulesSuffix: nodeModulesSuffixCategories,
+	patternDollarExpansion: patternDollarExpansionCategories,
 	requireESMFinalization: requireESMFinalizationCategories,
 	bareTargetsFromImporter: bareTargetsFromImporterCategories,
 	esmMainRequiresPackageJSON: esmMainRequiresPackageJSONCategories

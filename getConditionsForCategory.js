@@ -10,6 +10,7 @@ var isCategory = require('./isCategory');
 /** @type {{ [k in Category | '__proto__']?: k extends '__proto__' ? null : true }} */
 var nodeAddonsCategories = {
 	__proto__: null,
+	'pattern-trailers-dollar-expansion': true,
 	'pattern-trailers': true,
 	'pattern-trailers+strict-segments': true,
 	'pattern-trailers-no-dir-slash-loose-segments': true,

@@ -18,6 +18,8 @@ module.exports = makeGetFlagsForRange(getCategoriesForRange, getCategoryFlags, {
 	strictSegments: 'restriction',
 	// `true` means the package scope lookup can stop early, so an `imports` field further up is not found: applies if `true` in any version
 	nodeModulesSuffix: 'restriction',
+	// `true` means a `*` match containing `$` may resolve differently somewhere in the range: applies if `true` in any version
+	patternDollarExpansion: 'restriction',
 	// `true` means a `require` target may resolve only to the exact file, with no extension or directory lookup: applies if `true` in any version
 	requireESMFinalization: 'restriction',
 	// `true` means a bare package target may resolve to a different copy of the package: applies if `true` in any version

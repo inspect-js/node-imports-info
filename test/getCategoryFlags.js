@@ -16,6 +16,7 @@ var flagNames = [
 	'strictSegments',
 	'builtinTargets',
 	'nodeModulesSuffix',
+	'patternDollarExpansion',
 	'requireESMFinalization',
 	'bareTargetsFromImporter',
 	'esmMainRequiresPackageJSON'
@@ -54,6 +55,11 @@ test('getCategoryFlags', function (t) {
 				st.notOk(flags.nodeModulesSuffix, 'subpathSlash implies not nodeModulesSuffix');
 			}
 
+			if (flags.patternDollarExpansion) {
+				st.ok(flags.patterns, 'patternDollarExpansion implies patterns');
+				st.notOk(flags.strictSegments, 'patternDollarExpansion implies not strictSegments');
+			}
+
 			if (flags.dotSegmentTargets) {
 				st.notOk(flags.strictSegments, 'dotSegmentTargets implies not strictSegments');
 			}
@@ -89,6 +95,7 @@ test('getCategoryFlags', function (t) {
 				strictSegments: false,
 				builtinTargets: false,
 				nodeModulesSuffix: false,
+				patternDollarExpansion: false,
 				requireESMFinalization: false,
 				bareTargetsFromImporter: false,
 				esmMainRequiresPackageJSON: false
@@ -102,6 +109,7 @@ test('getCategoryFlags', function (t) {
 				strictSegments: false,
 				builtinTargets: false,
 				nodeModulesSuffix: true,
+				patternDollarExpansion: false,
 				requireESMFinalization: true,
 				bareTargetsFromImporter: true,
 				esmMainRequiresPackageJSON: true
@@ -115,6 +123,7 @@ test('getCategoryFlags', function (t) {
 				strictSegments: false,
 				builtinTargets: false,
 				nodeModulesSuffix: true,
+				patternDollarExpansion: false,
 				requireESMFinalization: false,
 				bareTargetsFromImporter: false,
 				esmMainRequiresPackageJSON: false
@@ -128,6 +137,21 @@ test('getCategoryFlags', function (t) {
 				strictSegments: false,
 				builtinTargets: false,
 				nodeModulesSuffix: true,
+				patternDollarExpansion: true,
+				requireESMFinalization: false,
+				bareTargetsFromImporter: false,
+				esmMainRequiresPackageJSON: false
+			},
+			'pattern-trailers-dollar-expansion': {
+				patterns: true,
+				patternTrailers: true,
+				dirSlash: true,
+				subpathSlash: false,
+				dotSegmentTargets: false,
+				strictSegments: false,
+				builtinTargets: false,
+				nodeModulesSuffix: true,
+				patternDollarExpansion: true,
 				requireESMFinalization: false,
 				bareTargetsFromImporter: false,
 				esmMainRequiresPackageJSON: false
@@ -141,6 +165,7 @@ test('getCategoryFlags', function (t) {
 				strictSegments: false,
 				builtinTargets: false,
 				nodeModulesSuffix: true,
+				patternDollarExpansion: false,
 				requireESMFinalization: false,
 				bareTargetsFromImporter: false,
 				esmMainRequiresPackageJSON: false
@@ -154,6 +179,7 @@ test('getCategoryFlags', function (t) {
 				strictSegments: true,
 				builtinTargets: true,
 				nodeModulesSuffix: true,
+				patternDollarExpansion: false,
 				requireESMFinalization: false,
 				bareTargetsFromImporter: false,
 				esmMainRequiresPackageJSON: false
@@ -167,6 +193,7 @@ test('getCategoryFlags', function (t) {
 				strictSegments: false,
 				builtinTargets: false,
 				nodeModulesSuffix: true,
+				patternDollarExpansion: false,
 				requireESMFinalization: false,
 				bareTargetsFromImporter: false,
 				esmMainRequiresPackageJSON: false
@@ -180,6 +207,7 @@ test('getCategoryFlags', function (t) {
 				strictSegments: true,
 				builtinTargets: true,
 				nodeModulesSuffix: true,
+				patternDollarExpansion: false,
 				requireESMFinalization: false,
 				bareTargetsFromImporter: false,
 				esmMainRequiresPackageJSON: false
@@ -193,6 +221,7 @@ test('getCategoryFlags', function (t) {
 				strictSegments: true,
 				builtinTargets: true,
 				nodeModulesSuffix: false,
+				patternDollarExpansion: false,
 				requireESMFinalization: false,
 				bareTargetsFromImporter: false,
 				esmMainRequiresPackageJSON: false
@@ -206,6 +235,7 @@ test('getCategoryFlags', function (t) {
 				strictSegments: true,
 				builtinTargets: true,
 				nodeModulesSuffix: true,
+				patternDollarExpansion: false,
 				requireESMFinalization: false,
 				bareTargetsFromImporter: false,
 				esmMainRequiresPackageJSON: false
@@ -219,6 +249,7 @@ test('getCategoryFlags', function (t) {
 				strictSegments: true,
 				builtinTargets: true,
 				nodeModulesSuffix: false,
+				patternDollarExpansion: false,
 				requireESMFinalization: false,
 				bareTargetsFromImporter: false,
 				esmMainRequiresPackageJSON: false
@@ -232,6 +263,7 @@ test('getCategoryFlags', function (t) {
 				strictSegments: true,
 				builtinTargets: true,
 				nodeModulesSuffix: false,
+				patternDollarExpansion: false,
 				requireESMFinalization: false,
 				bareTargetsFromImporter: false,
 				esmMainRequiresPackageJSON: false

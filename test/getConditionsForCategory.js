@@ -56,6 +56,11 @@ test('getConditionsForCategory', function (t) {
 		'`patterns` has the base conditions'
 	);
 	t.deepEqual(
+		getConditionsForCategory('pattern-trailers-dollar-expansion'),
+		['import', 'node-addons', 'node', 'require', 'default'],
+		'`pattern-trailers-dollar-expansion` adds the `node-addons` condition'
+	);
+	t.deepEqual(
 		getConditionsForCategory('pattern-trailers'),
 		['import', 'node-addons', 'node', 'require', 'default'],
 		'`pattern-trailers` adds the `node-addons` condition'

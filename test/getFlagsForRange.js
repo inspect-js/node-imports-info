@@ -21,6 +21,7 @@ var polarities = {
 	strictSegments: 'restriction',
 	builtinTargets: 'feature',
 	nodeModulesSuffix: 'restriction',
+	patternDollarExpansion: 'restriction',
 	requireESMFinalization: 'restriction',
 	bareTargetsFromImporter: 'restriction',
 	esmMainRequiresPackageJSON: 'restriction'
@@ -36,6 +37,7 @@ var flagNames = [
 	'strictSegments',
 	'builtinTargets',
 	'nodeModulesSuffix',
+	'patternDollarExpansion',
 	'requireESMFinalization',
 	'bareTargetsFromImporter',
 	'esmMainRequiresPackageJSON'
@@ -129,6 +131,7 @@ test('getFlagsForRange', function (t) {
 				strictSegments: false,
 				builtinTargets: false,
 				nodeModulesSuffix: true,
+				patternDollarExpansion: false,
 				requireESMFinalization: true,
 				bareTargetsFromImporter: true,
 				esmMainRequiresPackageJSON: true
@@ -143,6 +146,7 @@ test('getFlagsForRange', function (t) {
 				strictSegments: true,
 				builtinTargets: false,
 				nodeModulesSuffix: true,
+				patternDollarExpansion: true,
 				requireESMFinalization: true,
 				bareTargetsFromImporter: true,
 				esmMainRequiresPackageJSON: true
@@ -157,6 +161,7 @@ test('getFlagsForRange', function (t) {
 				strictSegments: false,
 				builtinTargets: false,
 				nodeModulesSuffix: true,
+				patternDollarExpansion: false,
 				requireESMFinalization: true,
 				bareTargetsFromImporter: true,
 				esmMainRequiresPackageJSON: true
@@ -171,6 +176,7 @@ test('getFlagsForRange', function (t) {
 				strictSegments: false,
 				builtinTargets: false,
 				nodeModulesSuffix: true,
+				patternDollarExpansion: true,
 				requireESMFinalization: true,
 				bareTargetsFromImporter: true,
 				esmMainRequiresPackageJSON: true
@@ -184,6 +190,7 @@ test('getFlagsForRange', function (t) {
 				strictSegments: true,
 				builtinTargets: false,
 				nodeModulesSuffix: true,
+				patternDollarExpansion: true,
 				requireESMFinalization: false,
 				bareTargetsFromImporter: false,
 				esmMainRequiresPackageJSON: false
@@ -198,6 +205,64 @@ test('getFlagsForRange', function (t) {
 				strictSegments: true,
 				builtinTargets: false,
 				nodeModulesSuffix: true,
+				patternDollarExpansion: true,
+				requireESMFinalization: false,
+				bareTargetsFromImporter: false,
+				esmMainRequiresPackageJSON: false
+			},
+			'^14.19': {
+				patterns: true,
+				patternTrailers: true,
+				dirSlash: true,
+				subpathSlash: false,
+				dotSegmentTargets: false,
+				strictSegments: false,
+				builtinTargets: false,
+				nodeModulesSuffix: true,
+				patternDollarExpansion: true,
+				requireESMFinalization: false,
+				bareTargetsFromImporter: false,
+				esmMainRequiresPackageJSON: false
+			},
+			'16.10 - 16.13': {
+				patterns: true,
+				patternTrailers: true,
+				dirSlash: true,
+				subpathSlash: false,
+				dotSegmentTargets: false,
+				strictSegments: false,
+				builtinTargets: false,
+				nodeModulesSuffix: true,
+				patternDollarExpansion: false,
+				requireESMFinalization: false,
+				bareTargetsFromImporter: false,
+				esmMainRequiresPackageJSON: false
+			},
+			// spans 14.19 (`$` replacement patterns) and 16.10 (literal substitution)
+			'^14.19 || 16.10 - 16.13': {
+				patterns: true,
+				patternTrailers: true,
+				dirSlash: true,
+				subpathSlash: false,
+				dotSegmentTargets: false,
+				strictSegments: false,
+				builtinTargets: false,
+				nodeModulesSuffix: true,
+				patternDollarExpansion: true,
+				requireESMFinalization: false,
+				bareTargetsFromImporter: false,
+				esmMainRequiresPackageJSON: false
+			},
+			'>= 16.10': {
+				patterns: true,
+				patternTrailers: true,
+				dirSlash: false,
+				subpathSlash: false,
+				dotSegmentTargets: false,
+				strictSegments: true,
+				builtinTargets: false,
+				nodeModulesSuffix: true,
+				patternDollarExpansion: false,
 				requireESMFinalization: false,
 				bareTargetsFromImporter: false,
 				esmMainRequiresPackageJSON: false
@@ -211,6 +276,7 @@ test('getFlagsForRange', function (t) {
 				strictSegments: true,
 				builtinTargets: true,
 				nodeModulesSuffix: true,
+				patternDollarExpansion: false,
 				requireESMFinalization: false,
 				bareTargetsFromImporter: false,
 				esmMainRequiresPackageJSON: false
@@ -225,6 +291,7 @@ test('getFlagsForRange', function (t) {
 				strictSegments: true,
 				builtinTargets: false,
 				nodeModulesSuffix: true,
+				patternDollarExpansion: false,
 				requireESMFinalization: false,
 				bareTargetsFromImporter: false,
 				esmMainRequiresPackageJSON: false
@@ -238,6 +305,7 @@ test('getFlagsForRange', function (t) {
 				strictSegments: false,
 				builtinTargets: false,
 				nodeModulesSuffix: true,
+				patternDollarExpansion: false,
 				requireESMFinalization: false,
 				bareTargetsFromImporter: false,
 				esmMainRequiresPackageJSON: false
@@ -251,6 +319,7 @@ test('getFlagsForRange', function (t) {
 				strictSegments: true,
 				builtinTargets: false,
 				nodeModulesSuffix: true,
+				patternDollarExpansion: false,
 				requireESMFinalization: false,
 				bareTargetsFromImporter: false,
 				esmMainRequiresPackageJSON: false
@@ -264,6 +333,7 @@ test('getFlagsForRange', function (t) {
 				strictSegments: true,
 				builtinTargets: true,
 				nodeModulesSuffix: true,
+				patternDollarExpansion: false,
 				requireESMFinalization: false,
 				bareTargetsFromImporter: false,
 				esmMainRequiresPackageJSON: false
@@ -278,6 +348,7 @@ test('getFlagsForRange', function (t) {
 				strictSegments: true,
 				builtinTargets: true,
 				nodeModulesSuffix: true,
+				patternDollarExpansion: false,
 				requireESMFinalization: false,
 				bareTargetsFromImporter: false,
 				esmMainRequiresPackageJSON: false
@@ -292,6 +363,7 @@ test('getFlagsForRange', function (t) {
 				strictSegments: true,
 				builtinTargets: true,
 				nodeModulesSuffix: true,
+				patternDollarExpansion: false,
 				requireESMFinalization: false,
 				bareTargetsFromImporter: false,
 				esmMainRequiresPackageJSON: false
@@ -305,6 +377,7 @@ test('getFlagsForRange', function (t) {
 				strictSegments: true,
 				builtinTargets: true,
 				nodeModulesSuffix: false,
+				patternDollarExpansion: false,
 				requireESMFinalization: false,
 				bareTargetsFromImporter: false,
 				esmMainRequiresPackageJSON: false
@@ -318,6 +391,7 @@ test('getFlagsForRange', function (t) {
 				strictSegments: true,
 				builtinTargets: true,
 				nodeModulesSuffix: false,
+				patternDollarExpansion: false,
 				requireESMFinalization: false,
 				bareTargetsFromImporter: false,
 				esmMainRequiresPackageJSON: false
@@ -332,6 +406,7 @@ test('getFlagsForRange', function (t) {
 				strictSegments: true,
 				builtinTargets: true,
 				nodeModulesSuffix: false,
+				patternDollarExpansion: false,
 				requireESMFinalization: false,
 				bareTargetsFromImporter: false,
 				esmMainRequiresPackageJSON: false
@@ -345,6 +420,7 @@ test('getFlagsForRange', function (t) {
 				strictSegments: true,
 				builtinTargets: false,
 				nodeModulesSuffix: true,
+				patternDollarExpansion: true,
 				requireESMFinalization: true,
 				bareTargetsFromImporter: true,
 				esmMainRequiresPackageJSON: true
