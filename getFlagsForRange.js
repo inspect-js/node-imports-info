@@ -15,5 +15,7 @@ module.exports = makeGetFlagsForRange(getCategoriesForRange, getCategoryFlags, {
 	dotSegmentTargets: 'feature',
 	builtinTargets: 'feature',
 	// `true` means something is rejected: applies if `true` in any version
-	strictSegments: 'restriction'
+	strictSegments: 'restriction',
+	// `true` means a `require` target may resolve only to the exact file, with no extension or directory lookup: applies if `true` in any version
+	requireESMFinalization: 'restriction'
 });

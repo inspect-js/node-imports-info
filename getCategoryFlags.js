@@ -78,6 +78,14 @@ var builtinTargetsCategories = {
 	'subpath-imports-slash': true
 };
 
+// Categories where `require` finalizes an `imports` target with the ESM resolver, as `import` does: only the exact file,
+// a directory throws `ERR_UNSUPPORTED_DIR_IMPORT`, and symlinks are not resolved (14.9 switched to the CJS finalizer; the 12.19 backport already had it)
+/** @type {{ [k in Category | '__proto__']?: k extends '__proto__' ? null : true }} */
+var requireESMFinalizationCategories = {
+	__proto__: null,
+	'imports-dot-segments': true
+};
+
 module.exports = makeGetCategoryFlags(isCategory, {
 	patterns: patternsCategories,
 	patternTrailers: patternTrailersCategories,
@@ -85,5 +93,6 @@ module.exports = makeGetCategoryFlags(isCategory, {
 	subpathSlash: subpathSlashCategories,
 	dotSegmentTargets: dotSegmentTargetsCategories,
 	strictSegments: strictSegmentsCategories,
-	builtinTargets: builtinTargetsCategories
+	builtinTargets: builtinTargetsCategories,
+	requireESMFinalization: requireESMFinalizationCategories
 });
