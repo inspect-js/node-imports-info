@@ -34,6 +34,20 @@ The `imports` field (subpath imports, with specifiers prefixed by `#`) shares mo
  - `subpath-imports-slash-trailing-slash-not-found`: these versions support subpath imports keys starting with `#/`, e.g. `"#/*": "./src/*.js"`, and throw `ERR_MODULE_NOT_FOUND` under `import` for a target ending in `/` that is not an existing directory (`24.14.x || 25.4 - 25.8`)
  - `subpath-imports-slash`: `#/` keys, and `ERR_UNSUPPORTED_DIR_IMPORT` for any target ending in `/` under `import` (`^24.15 || >= 25.9`)
 
+### Stability
+Categories describe behavior; which category a node version is in is not part of this package’s API. When versions in a category turn out to behave differently, the category is split: some of its versions move to a new category, and its range narrows. This can happen in a minor release. The results of `getCategoriesForRange`, `getRange`, and `getRangePairs`, and the `Category` and `Range` types, change accordingly, so do not rely on a fixed list of them (e.g. in an exhaustive `switch`).
+
+Outside of a major version, an existing category name remains valid, and the existing flags and conditions for a given category, version, or range only change to fix an incorrect value, or to account for a node version released since (e.g. for an open-ended range like `>= 22`).
+
+So, use the flags and conditions, rather than comparing category names or keeping your own list of them. In particular, `pre-imports` is not the only category that lacks support for the `imports` field; to check for support, use the conditions, which are `null` when the field is unsupported:
+
+```js
+var getCategory = require('node-imports-info/getCategory');
+var getConditionsForCategory = require('node-imports-info/getConditionsForCategory');
+
+var supportsImports = getConditionsForCategory(getCategory('14.5.0')) !== null; // false
+```
+
 ## Flags
 `getCategoryFlags` (and the `flags` property of `getCategoryInfo`) returns an object of booleans:
  - `patterns`: `*` subpath patterns are supported
