@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v3.1.0](https://github.com/inspect-js/node-imports-info/compare/v3.0.0...v3.1.0) - 2026-12-21
+
+### Commits
+
+- [New] add `requireESMFinalization` flag [`eb04c06`](https://github.com/inspect-js/node-imports-info/commit/eb04c06ea87a0037331bd60411d48220e24e9381)
+- [New] add `bareTargetsFromImporter` flag [`85adf3f`](https://github.com/inspect-js/node-imports-info/commit/85adf3f3f33c9b1e885e19e9ea2b418dfe79e8fc)
+- [New] add `esmMainRequiresPackageJSON` flag [`6a7f28a`](https://github.com/inspect-js/node-imports-info/commit/6a7f28a5e9e918c87493f6ca6db629b322837861)
+- [Dev Deps] update `@arethetypeswrong/cli`, `@ljharb/eslint-config`, `@types/node`, `@types/semver`, `auto-changelog`, `eslint`, `npmignore`, `object-inspect`, `safe-publish-latest`, `semver`, `tape` [`7ee36f7`](https://github.com/inspect-js/node-imports-info/commit/7ee36f7a7f66ede5ce1add81313e68b5e44a2271)
+- [readme] clarify `builtinTargets`: when false, a builtin-named target resolves as a bare package [`b83fb9c`](https://github.com/inspect-js/node-imports-info/commit/b83fb9cdf8a267e8e53a484156d07d38a1a9f138)
+
 ## [v3.0.0](https://github.com/inspect-js/node-imports-info/compare/v2.0.0...v3.0.0) - 2026-12-17
 
 ### Commits
