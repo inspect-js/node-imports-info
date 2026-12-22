@@ -24,7 +24,7 @@ module.exports = makeGetFlagsForRange(getCategoriesForRange, getCategoryFlags, {
 	requireESMFinalization: 'restriction',
 	// `true` means a bare package target may resolve to a different copy of the package: applies if `true` in any version
 	bareTargetsFromImporter: 'restriction',
-	// `true` means a bare target naming a package without a `package.json` may fail to resolve: applies if `true` in any version
+	// `true` means a bare specifier or target naming a package without a `package.json` may fail to resolve: applies if `true` in any version
 	esmMainRequiresPackageJSON: 'restriction',
 	// `true` means a `#` specifier under `import` may be resolved as a URL fragment, not as a package name: applies if `true` in any version
 	importHashFragment: 'restriction',

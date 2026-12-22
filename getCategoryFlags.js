@@ -153,11 +153,13 @@ var bareTargetsFromImporterCategories = {
 	'imports-dot-segments': true
 };
 
-// Categories where a bare package `imports` target naming a package's main entry (eg `"#dep": "dep"`) throws when the package directory
-// has no `package.json`, instead of falling back to its `index.js` (14.9 removed the check; the 12.19 backport never had it)
+// Categories where the ESM resolver throws for a bare specifier under `import` (eg `dep`), or a bare package `imports` target under either
+// module system (eg `"#dep": "dep"`), that names a package's main entry when the package directory has no `package.json`, instead of
+// falling back to its `index.js` (the ESM resolver before 14.9; 14.9 removed the check, and the 12.19 backport never had it)
 /** @type {{ [k in Category | '__proto__']?: k extends '__proto__' ? null : true }} */
 var esmMainRequiresPackageJSONCategories = {
 	__proto__: null,
+	'pre-imports-hash-fragment': true,
 	'imports-dot-segments': true
 };
 

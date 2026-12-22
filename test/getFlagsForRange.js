@@ -161,7 +161,7 @@ test('getFlagsForRange', function (t) {
 				patternDollarExpansion: false,
 				requireESMFinalization: false,
 				bareTargetsFromImporter: false,
-				esmMainRequiresPackageJSON: false,
+				esmMainRequiresPackageJSON: true,
 				importHashFragment: true,
 				requireJSONSyntaxError: false,
 				requireNumberBooleanImportsThrows: false,

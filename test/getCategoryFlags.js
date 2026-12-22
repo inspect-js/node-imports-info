@@ -78,8 +78,8 @@ test('getCategoryFlags', function (t) {
 				st.ok(flags.dotSegmentTargets, 'bareTargetsFromImporter implies dotSegmentTargets');
 			}
 
-			if (flags.esmMainRequiresPackageJSON) {
-				st.ok(flags.requireESMFinalization, 'esmMainRequiresPackageJSON implies requireESMFinalization');
+			if (flags.esmMainRequiresPackageJSON && getConditionsForCategory(category) !== null) {
+				st.ok(flags.requireESMFinalization, 'esmMainRequiresPackageJSON, with `imports` support, implies requireESMFinalization');
 			}
 
 			if (flags.importHashFragment) {
@@ -138,7 +138,7 @@ test('getCategoryFlags', function (t) {
 				patternDollarExpansion: false,
 				requireESMFinalization: false,
 				bareTargetsFromImporter: false,
-				esmMainRequiresPackageJSON: false,
+				esmMainRequiresPackageJSON: true,
 				importHashFragment: true,
 				requireJSONSyntaxError: false,
 				requireNumberBooleanImportsThrows: false,
