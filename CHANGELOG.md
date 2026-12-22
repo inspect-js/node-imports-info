@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v3.2.0](https://github.com/inspect-js/node-imports-info/compare/v3.1.0...v3.2.0) - 2026-12-21
+
+### Commits
+
+- [New] add `importTrailingSlashNotFound` flag; split categories so flags are homogeneous [`1c3fc35`](https://github.com/inspect-js/node-imports-info/commit/1c3fc35019c3a3d5ec96e07e266208a52135c924)
+- [New] add `requireNumberBooleanImportsThrows` flag; split `pattern-trailers-no-dir-slash-node-modules-suffix+invalid-package-config` so flags are homogeneous [`02b2a40`](https://github.com/inspect-js/node-imports-info/commit/02b2a40b460b348f19d558a8977e61b6f637e3b9)
+- [New] add `importHashFragment` flag; split `pre-imports` so flags are homogeneous [`a92af45`](https://github.com/inspect-js/node-imports-info/commit/a92af455fe7c60b6cccb60f21161619033a3ac67)
+- [New] add `requireJSONSyntaxError` flag; split `pattern-trailers-no-dir-slash-node-modules-suffix` so flags are homogeneous [`985f104`](https://github.com/inspect-js/node-imports-info/commit/985f104ce7e3d7f5d6926429ab131107ade94424)
+- [New] add `nodeModulesSuffix` flag; split categories so flags are homogeneous [`4c64e5c`](https://github.com/inspect-js/node-imports-info/commit/4c64e5cf812cd152b7b2f5bb293a5382fcda8d01)
+- [New] add `patternDollarExpansion` flag; split `pattern-trailers` so flags are homogeneous [`24e23c5`](https://github.com/inspect-js/node-imports-info/commit/24e23c571345a9f6c7ec27dfb200861f477fc1fb)
+- [readme] document that category names can be split in a minor; behavior is the contract [`ca7236e`](https://github.com/inspect-js/node-imports-info/commit/ca7236e17b304ec86edd63c3df2535f437c7ebea)
+
 ## [v3.1.0](https://github.com/inspect-js/node-imports-info/compare/v3.0.0...v3.1.0) - 2026-12-21
 
 ### Commits
