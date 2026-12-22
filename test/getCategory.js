@@ -87,7 +87,7 @@ test('getCategory', function (t) {
 			'v20.20.2': 'pattern-trailers-no-dir-slash+module-sync-node-modules-suffix',
 			'v21.0.0': 'pattern-trailers-no-dir-slash-node-modules-suffix+invalid-package-config',
 			'v21.4.0': 'pattern-trailers-no-dir-slash-node-modules-suffix+invalid-package-config',
-			'v21.5.0': 'pattern-trailers-no-dir-slash-node-modules-suffix+invalid-package-config',
+			'v21.5.0': 'pattern-trailers-no-dir-slash-node-modules-suffix+ignore-number-boolean-imports',
 			'v21.6.0': 'pattern-trailers-no-dir-slash',
 			'v21.7.3': 'pattern-trailers-no-dir-slash',
 			'v22.11.0': 'pattern-trailers-no-dir-slash',

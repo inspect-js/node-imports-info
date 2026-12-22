@@ -17,6 +17,7 @@ var patternsCategories = {
 	'pattern-trailers-no-dir-slash-loose-segments': true,
 	'pattern-trailers-no-dir-slash-node-modules-suffix': true,
 	'pattern-trailers-no-dir-slash-node-modules-suffix+invalid-package-config': true,
+	'pattern-trailers-no-dir-slash-node-modules-suffix+ignore-number-boolean-imports': true,
 	'pattern-trailers-no-dir-slash': true,
 	'pattern-trailers-no-dir-slash+module-sync-node-modules-suffix': true,
 	'pattern-trailers-no-dir-slash+module-sync': true,
@@ -33,6 +34,7 @@ var patternTrailersCategories = {
 	'pattern-trailers-no-dir-slash-loose-segments': true,
 	'pattern-trailers-no-dir-slash-node-modules-suffix': true,
 	'pattern-trailers-no-dir-slash-node-modules-suffix+invalid-package-config': true,
+	'pattern-trailers-no-dir-slash-node-modules-suffix+ignore-number-boolean-imports': true,
 	'pattern-trailers-no-dir-slash': true,
 	'pattern-trailers-no-dir-slash+module-sync-node-modules-suffix': true,
 	'pattern-trailers-no-dir-slash+module-sync': true,
@@ -73,6 +75,7 @@ var strictSegmentsCategories = {
 	'pattern-trailers+strict-segments': true,
 	'pattern-trailers-no-dir-slash-node-modules-suffix': true,
 	'pattern-trailers-no-dir-slash-node-modules-suffix+invalid-package-config': true,
+	'pattern-trailers-no-dir-slash-node-modules-suffix+ignore-number-boolean-imports': true,
 	'pattern-trailers-no-dir-slash': true,
 	'pattern-trailers-no-dir-slash+module-sync-node-modules-suffix': true,
 	'pattern-trailers-no-dir-slash+module-sync': true,
@@ -87,6 +90,7 @@ var builtinTargetsCategories = {
 	'pattern-trailers+strict-segments': true,
 	'pattern-trailers-no-dir-slash-node-modules-suffix': true,
 	'pattern-trailers-no-dir-slash-node-modules-suffix+invalid-package-config': true,
+	'pattern-trailers-no-dir-slash-node-modules-suffix+ignore-number-boolean-imports': true,
 	'pattern-trailers-no-dir-slash': true,
 	'pattern-trailers-no-dir-slash+module-sync-node-modules-suffix': true,
 	'pattern-trailers-no-dir-slash+module-sync': true,
@@ -107,6 +111,7 @@ var nodeModulesSuffixCategories = {
 	'pattern-trailers-no-dir-slash-loose-segments': true,
 	'pattern-trailers-no-dir-slash-node-modules-suffix': true,
 	'pattern-trailers-no-dir-slash-node-modules-suffix+invalid-package-config': true,
+	'pattern-trailers-no-dir-slash-node-modules-suffix+ignore-number-boolean-imports': true,
 	'pattern-trailers-no-dir-slash+module-sync-node-modules-suffix': true
 };
 
@@ -168,6 +173,23 @@ var requireJSONSyntaxErrorCategories = {
 	'pattern-trailers-no-dir-slash+module-sync-node-modules-suffix': true
 };
 
+// Categories where, under `require`, a number or boolean `imports` field throws `ERR_PACKAGE_IMPORT_NOT_DEFINED` for every `#` specifier,
+// instead of being ignored (21.5's C++ `package.json` reader ignores it, so `require` falls back to `node_modules`; not backported)
+/** @type {{ [k in Category | '__proto__']?: k extends '__proto__' ? null : true }} */
+var requireNumberBooleanImportsThrowsCategories = {
+	__proto__: null,
+	'imports-dot-segments': true,
+	imports: true,
+	patterns: true,
+	'pattern-trailers-dollar-expansion': true,
+	'pattern-trailers': true,
+	'pattern-trailers+strict-segments': true,
+	'pattern-trailers-no-dir-slash-loose-segments': true,
+	'pattern-trailers-no-dir-slash-node-modules-suffix': true,
+	'pattern-trailers-no-dir-slash-node-modules-suffix+invalid-package-config': true,
+	'pattern-trailers-no-dir-slash+module-sync-node-modules-suffix': true
+};
+
 module.exports = makeGetCategoryFlags(isCategory, {
 	patterns: patternsCategories,
 	patternTrailers: patternTrailersCategories,
@@ -182,5 +204,6 @@ module.exports = makeGetCategoryFlags(isCategory, {
 	bareTargetsFromImporter: bareTargetsFromImporterCategories,
 	esmMainRequiresPackageJSON: esmMainRequiresPackageJSONCategories,
 	importHashFragment: importHashFragmentCategories,
-	requireJSONSyntaxError: requireJSONSyntaxErrorCategories
+	requireJSONSyntaxError: requireJSONSyntaxErrorCategories,
+	requireNumberBooleanImportsThrows: requireNumberBooleanImportsThrowsCategories
 });

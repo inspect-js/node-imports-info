@@ -4,7 +4,8 @@ declare const ranges: {
 	'22.12 - 24.13 || 25 - 25.3': 'pattern-trailers-no-dir-slash+module-sync';
 	'^20.19': 'pattern-trailers-no-dir-slash+module-sync-node-modules-suffix';
 	'21.6 - 21 || 22.0 - 22.11': 'pattern-trailers-no-dir-slash';
-	'21.0 - 21.5': 'pattern-trailers-no-dir-slash-node-modules-suffix+invalid-package-config';
+	'21.5.x': 'pattern-trailers-no-dir-slash-node-modules-suffix+ignore-number-boolean-imports';
+	'21.0 - 21.4': 'pattern-trailers-no-dir-slash-node-modules-suffix+invalid-package-config';
 	'17.1 - 20.18': 'pattern-trailers-no-dir-slash-node-modules-suffix';
 	'17.0.x': 'pattern-trailers-no-dir-slash-loose-segments';
 	'16.14 - 16': 'pattern-trailers+strict-segments';

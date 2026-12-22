@@ -29,5 +29,7 @@ module.exports = makeGetFlagsForRange(getCategoriesForRange, getCategoryFlags, {
 	// `true` means a `#` specifier under `import` may be resolved as a URL fragment, not as a package name: applies if `true` in any version
 	importHashFragment: 'restriction',
 	// `true` means a malformed `package.json` may throw a `SyntaxError` under `require`: applies if `true` in any version
-	requireJSONSyntaxError: 'restriction'
+	requireJSONSyntaxError: 'restriction',
+	// `true` means a number or boolean `imports` field may make `require` of a `#` specifier throw: applies if `true` in any version
+	requireNumberBooleanImportsThrows: 'restriction'
 });

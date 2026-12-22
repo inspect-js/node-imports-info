@@ -16,6 +16,7 @@ declare namespace getCategoryFlags {
 		esmMainRequiresPackageJSON: boolean;
 		importHashFragment: boolean;
 		requireJSONSyntaxError: boolean;
+		requireNumberBooleanImportsThrows: boolean;
 	}
 }
 

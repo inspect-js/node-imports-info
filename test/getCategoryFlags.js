@@ -22,7 +22,8 @@ var flagNames = [
 	'bareTargetsFromImporter',
 	'esmMainRequiresPackageJSON',
 	'importHashFragment',
-	'requireJSONSyntaxError'
+	'requireJSONSyntaxError',
+	'requireNumberBooleanImportsThrows'
 ];
 
 test('getCategoryFlags', function (t) {
@@ -86,6 +87,11 @@ test('getCategoryFlags', function (t) {
 
 			if (flags.requireJSONSyntaxError) {
 				st.notEqual(getConditionsForCategory(category), null, 'requireJSONSyntaxError implies `imports` support');
+				st.ok(flags.requireNumberBooleanImportsThrows, 'requireJSONSyntaxError implies requireNumberBooleanImportsThrows');
+			}
+
+			if (flags.requireNumberBooleanImportsThrows) {
+				st.ok(flags.nodeModulesSuffix, 'requireNumberBooleanImportsThrows implies nodeModulesSuffix');
 			}
 
 			st.equal(flags.builtinTargets, flags.strictSegments, 'builtinTargets and strictSegments arrived together');
@@ -111,7 +117,8 @@ test('getCategoryFlags', function (t) {
 				bareTargetsFromImporter: false,
 				esmMainRequiresPackageJSON: false,
 				importHashFragment: false,
-				requireJSONSyntaxError: false
+				requireJSONSyntaxError: false,
+				requireNumberBooleanImportsThrows: false
 			},
 			'pre-imports-hash-fragment': {
 				patterns: false,
@@ -127,7 +134,8 @@ test('getCategoryFlags', function (t) {
 				bareTargetsFromImporter: false,
 				esmMainRequiresPackageJSON: false,
 				importHashFragment: true,
-				requireJSONSyntaxError: false
+				requireJSONSyntaxError: false,
+				requireNumberBooleanImportsThrows: false
 			},
 			'imports-dot-segments': {
 				patterns: false,
@@ -143,7 +151,8 @@ test('getCategoryFlags', function (t) {
 				bareTargetsFromImporter: true,
 				esmMainRequiresPackageJSON: true,
 				importHashFragment: false,
-				requireJSONSyntaxError: true
+				requireJSONSyntaxError: true,
+				requireNumberBooleanImportsThrows: true
 			},
 			imports: {
 				patterns: false,
@@ -159,7 +168,8 @@ test('getCategoryFlags', function (t) {
 				bareTargetsFromImporter: false,
 				esmMainRequiresPackageJSON: false,
 				importHashFragment: false,
-				requireJSONSyntaxError: true
+				requireJSONSyntaxError: true,
+				requireNumberBooleanImportsThrows: true
 			},
 			patterns: {
 				patterns: true,
@@ -175,7 +185,8 @@ test('getCategoryFlags', function (t) {
 				bareTargetsFromImporter: false,
 				esmMainRequiresPackageJSON: false,
 				importHashFragment: false,
-				requireJSONSyntaxError: true
+				requireJSONSyntaxError: true,
+				requireNumberBooleanImportsThrows: true
 			},
 			'pattern-trailers-dollar-expansion': {
 				patterns: true,
@@ -191,7 +202,8 @@ test('getCategoryFlags', function (t) {
 				bareTargetsFromImporter: false,
 				esmMainRequiresPackageJSON: false,
 				importHashFragment: false,
-				requireJSONSyntaxError: true
+				requireJSONSyntaxError: true,
+				requireNumberBooleanImportsThrows: true
 			},
 			'pattern-trailers': {
 				patterns: true,
@@ -207,7 +219,8 @@ test('getCategoryFlags', function (t) {
 				bareTargetsFromImporter: false,
 				esmMainRequiresPackageJSON: false,
 				importHashFragment: false,
-				requireJSONSyntaxError: true
+				requireJSONSyntaxError: true,
+				requireNumberBooleanImportsThrows: true
 			},
 			'pattern-trailers+strict-segments': {
 				patterns: true,
@@ -223,7 +236,8 @@ test('getCategoryFlags', function (t) {
 				bareTargetsFromImporter: false,
 				esmMainRequiresPackageJSON: false,
 				importHashFragment: false,
-				requireJSONSyntaxError: true
+				requireJSONSyntaxError: true,
+				requireNumberBooleanImportsThrows: true
 			},
 			'pattern-trailers-no-dir-slash-loose-segments': {
 				patterns: true,
@@ -239,7 +253,8 @@ test('getCategoryFlags', function (t) {
 				bareTargetsFromImporter: false,
 				esmMainRequiresPackageJSON: false,
 				importHashFragment: false,
-				requireJSONSyntaxError: true
+				requireJSONSyntaxError: true,
+				requireNumberBooleanImportsThrows: true
 			},
 			'pattern-trailers-no-dir-slash-node-modules-suffix': {
 				patterns: true,
@@ -255,7 +270,8 @@ test('getCategoryFlags', function (t) {
 				bareTargetsFromImporter: false,
 				esmMainRequiresPackageJSON: false,
 				importHashFragment: false,
-				requireJSONSyntaxError: true
+				requireJSONSyntaxError: true,
+				requireNumberBooleanImportsThrows: true
 			},
 			'pattern-trailers-no-dir-slash-node-modules-suffix+invalid-package-config': {
 				patterns: true,
@@ -271,7 +287,25 @@ test('getCategoryFlags', function (t) {
 				bareTargetsFromImporter: false,
 				esmMainRequiresPackageJSON: false,
 				importHashFragment: false,
-				requireJSONSyntaxError: false
+				requireJSONSyntaxError: false,
+				requireNumberBooleanImportsThrows: true
+			},
+			'pattern-trailers-no-dir-slash-node-modules-suffix+ignore-number-boolean-imports': {
+				patterns: true,
+				patternTrailers: true,
+				dirSlash: false,
+				subpathSlash: false,
+				dotSegmentTargets: false,
+				strictSegments: true,
+				builtinTargets: true,
+				nodeModulesSuffix: true,
+				patternDollarExpansion: false,
+				requireESMFinalization: false,
+				bareTargetsFromImporter: false,
+				esmMainRequiresPackageJSON: false,
+				importHashFragment: false,
+				requireJSONSyntaxError: false,
+				requireNumberBooleanImportsThrows: false
 			},
 			'pattern-trailers-no-dir-slash': {
 				patterns: true,
@@ -287,7 +321,8 @@ test('getCategoryFlags', function (t) {
 				bareTargetsFromImporter: false,
 				esmMainRequiresPackageJSON: false,
 				importHashFragment: false,
-				requireJSONSyntaxError: false
+				requireJSONSyntaxError: false,
+				requireNumberBooleanImportsThrows: false
 			},
 			'pattern-trailers-no-dir-slash+module-sync-node-modules-suffix': {
 				patterns: true,
@@ -303,7 +338,8 @@ test('getCategoryFlags', function (t) {
 				bareTargetsFromImporter: false,
 				esmMainRequiresPackageJSON: false,
 				importHashFragment: false,
-				requireJSONSyntaxError: true
+				requireJSONSyntaxError: true,
+				requireNumberBooleanImportsThrows: true
 			},
 			'pattern-trailers-no-dir-slash+module-sync': {
 				patterns: true,
@@ -319,7 +355,8 @@ test('getCategoryFlags', function (t) {
 				bareTargetsFromImporter: false,
 				esmMainRequiresPackageJSON: false,
 				importHashFragment: false,
-				requireJSONSyntaxError: false
+				requireJSONSyntaxError: false,
+				requireNumberBooleanImportsThrows: false
 			},
 			'subpath-imports-slash': {
 				patterns: true,
@@ -335,7 +372,8 @@ test('getCategoryFlags', function (t) {
 				bareTargetsFromImporter: false,
 				esmMainRequiresPackageJSON: false,
 				importHashFragment: false,
-				requireJSONSyntaxError: false
+				requireJSONSyntaxError: false,
+				requireNumberBooleanImportsThrows: false
 			}
 		};
 

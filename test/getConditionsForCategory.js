@@ -86,6 +86,11 @@ test('getConditionsForCategory', function (t) {
 		'`pattern-trailers-no-dir-slash-node-modules-suffix+invalid-package-config` has the `node-addons` condition'
 	);
 	t.deepEqual(
+		getConditionsForCategory('pattern-trailers-no-dir-slash-node-modules-suffix+ignore-number-boolean-imports'),
+		['import', 'node-addons', 'node', 'require', 'default'],
+		'`pattern-trailers-no-dir-slash-node-modules-suffix+ignore-number-boolean-imports` has the `node-addons` condition'
+	);
+	t.deepEqual(
 		getConditionsForCategory('pattern-trailers-no-dir-slash'),
 		['import', 'node-addons', 'node', 'require', 'default'],
 		'`pattern-trailers-no-dir-slash` has the `node-addons` condition'
