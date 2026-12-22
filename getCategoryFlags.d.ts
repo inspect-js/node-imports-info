@@ -10,6 +10,7 @@ declare namespace getCategoryFlags {
 		strictSegments: boolean;
 		builtinTargets: boolean;
 		requireESMFinalization: boolean;
+		bareTargetsFromImporter: boolean;
 	}
 }
 

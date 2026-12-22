@@ -86,6 +86,14 @@ var requireESMFinalizationCategories = {
 	'imports-dot-segments': true
 };
 
+// Categories that resolve a bare package `imports` target (eg `"#dep": "dep"`) from the importing file's directory,
+// not from the directory of the `package.json` that has the `imports` field (14.9 switched to the `package.json` URL; the 12.19 backport already had it)
+/** @type {{ [k in Category | '__proto__']?: k extends '__proto__' ? null : true }} */
+var bareTargetsFromImporterCategories = {
+	__proto__: null,
+	'imports-dot-segments': true
+};
+
 module.exports = makeGetCategoryFlags(isCategory, {
 	patterns: patternsCategories,
 	patternTrailers: patternTrailersCategories,
@@ -94,5 +102,6 @@ module.exports = makeGetCategoryFlags(isCategory, {
 	dotSegmentTargets: dotSegmentTargetsCategories,
 	strictSegments: strictSegmentsCategories,
 	builtinTargets: builtinTargetsCategories,
-	requireESMFinalization: requireESMFinalizationCategories
+	requireESMFinalization: requireESMFinalizationCategories,
+	bareTargetsFromImporter: bareTargetsFromImporterCategories
 });

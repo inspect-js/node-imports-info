@@ -20,7 +20,8 @@ var polarities = {
 	dotSegmentTargets: 'feature',
 	strictSegments: 'restriction',
 	builtinTargets: 'feature',
-	requireESMFinalization: 'restriction'
+	requireESMFinalization: 'restriction',
+	bareTargetsFromImporter: 'restriction'
 };
 
 /** @type {(keyof typeof polarities)[]} */
@@ -32,7 +33,8 @@ var flagNames = [
 	'dotSegmentTargets',
 	'strictSegments',
 	'builtinTargets',
-	'requireESMFinalization'
+	'requireESMFinalization',
+	'bareTargetsFromImporter'
 ];
 
 test('getFlagsForRange', function (t) {
@@ -122,7 +124,8 @@ test('getFlagsForRange', function (t) {
 				dotSegmentTargets: true,
 				strictSegments: false,
 				builtinTargets: false,
-				requireESMFinalization: true
+				requireESMFinalization: true,
+				bareTargetsFromImporter: true
 			},
 			// spans `imports-dot-segments` (which allows `.`/`..` target segments) and `^16.14 || >= 17.1` (strict segments)
 			'>= 14.6': {
@@ -133,7 +136,8 @@ test('getFlagsForRange', function (t) {
 				dotSegmentTargets: false,
 				strictSegments: true,
 				builtinTargets: false,
-				requireESMFinalization: true
+				requireESMFinalization: true,
+				bareTargetsFromImporter: true
 			},
 			// spans 14.8 (exact-file-only `require` targets) and 14.9 (extension and directory lookup for folder mapping targets)
 			'14.6 - 14.9': {
@@ -144,7 +148,8 @@ test('getFlagsForRange', function (t) {
 				dotSegmentTargets: false,
 				strictSegments: false,
 				builtinTargets: false,
-				requireESMFinalization: true
+				requireESMFinalization: true,
+				bareTargetsFromImporter: true
 			},
 			// every version has folder mappings, but only 14.9+ give their targets extension and directory lookup under `require`
 			'^14.6': {
@@ -155,7 +160,8 @@ test('getFlagsForRange', function (t) {
 				dotSegmentTargets: false,
 				strictSegments: false,
 				builtinTargets: false,
-				requireESMFinalization: true
+				requireESMFinalization: true,
+				bareTargetsFromImporter: true
 			},
 			'14.9 - 16': {
 				patterns: false,
@@ -165,7 +171,8 @@ test('getFlagsForRange', function (t) {
 				dotSegmentTargets: false,
 				strictSegments: true,
 				builtinTargets: false,
-				requireESMFinalization: false
+				requireESMFinalization: false,
+				bareTargetsFromImporter: false
 			},
 			// spans `patterns`, `pattern-trailers`, and `pattern-trailers+strict-segments`
 			'^16': {
@@ -176,7 +183,8 @@ test('getFlagsForRange', function (t) {
 				dotSegmentTargets: false,
 				strictSegments: true,
 				builtinTargets: false,
-				requireESMFinalization: false
+				requireESMFinalization: false,
+				bareTargetsFromImporter: false
 			},
 			'16.14 - 16': {
 				patterns: true,
@@ -186,7 +194,8 @@ test('getFlagsForRange', function (t) {
 				dotSegmentTargets: false,
 				strictSegments: true,
 				builtinTargets: true,
-				requireESMFinalization: false
+				requireESMFinalization: false,
+				bareTargetsFromImporter: false
 			},
 			// spans 16.14 (strict segments, builtin targets, folder mappings) and 17.0 (none of those)
 			'16.14 - 17.0': {
@@ -197,7 +206,8 @@ test('getFlagsForRange', function (t) {
 				dotSegmentTargets: false,
 				strictSegments: true,
 				builtinTargets: false,
-				requireESMFinalization: false
+				requireESMFinalization: false,
+				bareTargetsFromImporter: false
 			},
 			'17.0.x': {
 				patterns: true,
@@ -207,7 +217,8 @@ test('getFlagsForRange', function (t) {
 				dotSegmentTargets: false,
 				strictSegments: false,
 				builtinTargets: false,
-				requireESMFinalization: false
+				requireESMFinalization: false,
+				bareTargetsFromImporter: false
 			},
 			'^17': {
 				patterns: true,
@@ -217,7 +228,8 @@ test('getFlagsForRange', function (t) {
 				dotSegmentTargets: false,
 				strictSegments: true,
 				builtinTargets: false,
-				requireESMFinalization: false
+				requireESMFinalization: false,
+				bareTargetsFromImporter: false
 			},
 			'>= 17.1': {
 				patterns: true,
@@ -227,7 +239,8 @@ test('getFlagsForRange', function (t) {
 				dotSegmentTargets: false,
 				strictSegments: true,
 				builtinTargets: true,
-				requireESMFinalization: false
+				requireESMFinalization: false,
+				bareTargetsFromImporter: false
 			},
 			'^24.14 || >= 25.4': {
 				patterns: true,
@@ -237,7 +250,8 @@ test('getFlagsForRange', function (t) {
 				dotSegmentTargets: false,
 				strictSegments: true,
 				builtinTargets: true,
-				requireESMFinalization: false
+				requireESMFinalization: false,
+				bareTargetsFromImporter: false
 			},
 			// includes 25.0 - 25.3, which lack `#/` support
 			'>= 24.14': {
@@ -248,7 +262,8 @@ test('getFlagsForRange', function (t) {
 				dotSegmentTargets: false,
 				strictSegments: true,
 				builtinTargets: true,
-				requireESMFinalization: false
+				requireESMFinalization: false,
+				bareTargetsFromImporter: false
 			},
 			'*': {
 				patterns: false,
@@ -258,7 +273,8 @@ test('getFlagsForRange', function (t) {
 				dotSegmentTargets: false,
 				strictSegments: true,
 				builtinTargets: false,
-				requireESMFinalization: true
+				requireESMFinalization: true,
+				bareTargetsFromImporter: true
 			}
 		};
 
