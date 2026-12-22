@@ -15,6 +15,7 @@ var nodeAddonsCategories = {
 	'pattern-trailers+strict-segments': true,
 	'pattern-trailers-no-dir-slash-loose-segments': true,
 	'pattern-trailers-no-dir-slash-node-modules-suffix': true,
+	'pattern-trailers-no-dir-slash-node-modules-suffix+invalid-package-config': true,
 	'pattern-trailers-no-dir-slash': true,
 	'pattern-trailers-no-dir-slash+module-sync-node-modules-suffix': true,
 	'pattern-trailers-no-dir-slash+module-sync': true,

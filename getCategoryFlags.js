@@ -16,6 +16,7 @@ var patternsCategories = {
 	'pattern-trailers+strict-segments': true,
 	'pattern-trailers-no-dir-slash-loose-segments': true,
 	'pattern-trailers-no-dir-slash-node-modules-suffix': true,
+	'pattern-trailers-no-dir-slash-node-modules-suffix+invalid-package-config': true,
 	'pattern-trailers-no-dir-slash': true,
 	'pattern-trailers-no-dir-slash+module-sync-node-modules-suffix': true,
 	'pattern-trailers-no-dir-slash+module-sync': true,
@@ -31,6 +32,7 @@ var patternTrailersCategories = {
 	'pattern-trailers+strict-segments': true,
 	'pattern-trailers-no-dir-slash-loose-segments': true,
 	'pattern-trailers-no-dir-slash-node-modules-suffix': true,
+	'pattern-trailers-no-dir-slash-node-modules-suffix+invalid-package-config': true,
 	'pattern-trailers-no-dir-slash': true,
 	'pattern-trailers-no-dir-slash+module-sync-node-modules-suffix': true,
 	'pattern-trailers-no-dir-slash+module-sync': true,
@@ -70,6 +72,7 @@ var strictSegmentsCategories = {
 	__proto__: null,
 	'pattern-trailers+strict-segments': true,
 	'pattern-trailers-no-dir-slash-node-modules-suffix': true,
+	'pattern-trailers-no-dir-slash-node-modules-suffix+invalid-package-config': true,
 	'pattern-trailers-no-dir-slash': true,
 	'pattern-trailers-no-dir-slash+module-sync-node-modules-suffix': true,
 	'pattern-trailers-no-dir-slash+module-sync': true,
@@ -83,6 +86,7 @@ var builtinTargetsCategories = {
 	__proto__: null,
 	'pattern-trailers+strict-segments': true,
 	'pattern-trailers-no-dir-slash-node-modules-suffix': true,
+	'pattern-trailers-no-dir-slash-node-modules-suffix+invalid-package-config': true,
 	'pattern-trailers-no-dir-slash': true,
 	'pattern-trailers-no-dir-slash+module-sync-node-modules-suffix': true,
 	'pattern-trailers-no-dir-slash+module-sync': true,
@@ -102,6 +106,7 @@ var nodeModulesSuffixCategories = {
 	'pattern-trailers+strict-segments': true,
 	'pattern-trailers-no-dir-slash-loose-segments': true,
 	'pattern-trailers-no-dir-slash-node-modules-suffix': true,
+	'pattern-trailers-no-dir-slash-node-modules-suffix+invalid-package-config': true,
 	'pattern-trailers-no-dir-slash+module-sync-node-modules-suffix': true
 };
 
@@ -147,6 +152,22 @@ var importHashFragmentCategories = {
 	'pre-imports-hash-fragment': true
 };
 
+// Categories where, under `require`, a malformed `package.json` throws the `SyntaxError` from `JSON.parse` (with its message prefixed),
+// not `ERR_INVALID_PACKAGE_CONFIG` (changed in 21.0, not backported)
+/** @type {{ [k in Category | '__proto__']?: k extends '__proto__' ? null : true }} */
+var requireJSONSyntaxErrorCategories = {
+	__proto__: null,
+	'imports-dot-segments': true,
+	imports: true,
+	patterns: true,
+	'pattern-trailers-dollar-expansion': true,
+	'pattern-trailers': true,
+	'pattern-trailers+strict-segments': true,
+	'pattern-trailers-no-dir-slash-loose-segments': true,
+	'pattern-trailers-no-dir-slash-node-modules-suffix': true,
+	'pattern-trailers-no-dir-slash+module-sync-node-modules-suffix': true
+};
+
 module.exports = makeGetCategoryFlags(isCategory, {
 	patterns: patternsCategories,
 	patternTrailers: patternTrailersCategories,
@@ -160,5 +181,6 @@ module.exports = makeGetCategoryFlags(isCategory, {
 	requireESMFinalization: requireESMFinalizationCategories,
 	bareTargetsFromImporter: bareTargetsFromImporterCategories,
 	esmMainRequiresPackageJSON: esmMainRequiresPackageJSONCategories,
-	importHashFragment: importHashFragmentCategories
+	importHashFragment: importHashFragmentCategories,
+	requireJSONSyntaxError: requireJSONSyntaxErrorCategories
 });

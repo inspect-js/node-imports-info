@@ -7,7 +7,8 @@ module.exports = {
 	'22.12 - 24.13 || 25 - 25.3': 'pattern-trailers-no-dir-slash+module-sync', // module-sync added in 22.12, backported to 20.19
 	'^20.19': 'pattern-trailers-no-dir-slash+module-sync-node-modules-suffix', // module-sync backported to 20.19, which lacks the exact `node_modules` scope boundary
 	'21.6 - 21 || 22.0 - 22.11': 'pattern-trailers-no-dir-slash', // exact `node_modules` scope boundary in 21.6, not backported
-	'17.1 - 20.18 || 21.0 - 21.5': 'pattern-trailers-no-dir-slash-node-modules-suffix', // strict segment validation and builtin targets added in 17.1, backported to 16.14
+	'21.0 - 21.5': 'pattern-trailers-no-dir-slash-node-modules-suffix+invalid-package-config', // `require` throws `ERR_INVALID_PACKAGE_CONFIG` for a malformed `package.json` in 21.0, not backported
+	'17.1 - 20.18': 'pattern-trailers-no-dir-slash-node-modules-suffix', // strict segment validation and builtin targets added in 17.1, backported to 16.14
 	'17.0.x': 'pattern-trailers-no-dir-slash-loose-segments', // folder mappings removed in 17.0
 	'16.14 - 16': 'pattern-trailers+strict-segments', // strict segment validation and builtin targets backported to 16.14
 	'16.10 - 16.13': 'pattern-trailers', // pattern trailers added in 16.10; `$` in a `*` match substituted literally since 16.10, not backported
