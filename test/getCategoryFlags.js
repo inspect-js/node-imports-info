@@ -16,7 +16,8 @@ var flagNames = [
 	'strictSegments',
 	'builtinTargets',
 	'requireESMFinalization',
-	'bareTargetsFromImporter'
+	'bareTargetsFromImporter',
+	'esmMainRequiresPackageJSON'
 ];
 
 test('getCategoryFlags', function (t) {
@@ -64,6 +65,10 @@ test('getCategoryFlags', function (t) {
 				st.ok(flags.dotSegmentTargets, 'bareTargetsFromImporter implies dotSegmentTargets');
 			}
 
+			if (flags.esmMainRequiresPackageJSON) {
+				st.ok(flags.requireESMFinalization, 'esmMainRequiresPackageJSON implies requireESMFinalization');
+			}
+
 			st.equal(flags.builtinTargets, flags.strictSegments, 'builtinTargets and strictSegments arrived together');
 
 			st.end();
@@ -82,7 +87,8 @@ test('getCategoryFlags', function (t) {
 				strictSegments: false,
 				builtinTargets: false,
 				requireESMFinalization: false,
-				bareTargetsFromImporter: false
+				bareTargetsFromImporter: false,
+				esmMainRequiresPackageJSON: false
 			},
 			'imports-dot-segments': {
 				patterns: false,
@@ -93,7 +99,8 @@ test('getCategoryFlags', function (t) {
 				strictSegments: false,
 				builtinTargets: false,
 				requireESMFinalization: true,
-				bareTargetsFromImporter: true
+				bareTargetsFromImporter: true,
+				esmMainRequiresPackageJSON: true
 			},
 			imports: {
 				patterns: false,
@@ -104,7 +111,8 @@ test('getCategoryFlags', function (t) {
 				strictSegments: false,
 				builtinTargets: false,
 				requireESMFinalization: false,
-				bareTargetsFromImporter: false
+				bareTargetsFromImporter: false,
+				esmMainRequiresPackageJSON: false
 			},
 			patterns: {
 				patterns: true,
@@ -115,7 +123,8 @@ test('getCategoryFlags', function (t) {
 				strictSegments: false,
 				builtinTargets: false,
 				requireESMFinalization: false,
-				bareTargetsFromImporter: false
+				bareTargetsFromImporter: false,
+				esmMainRequiresPackageJSON: false
 			},
 			'pattern-trailers': {
 				patterns: true,
@@ -126,7 +135,8 @@ test('getCategoryFlags', function (t) {
 				strictSegments: false,
 				builtinTargets: false,
 				requireESMFinalization: false,
-				bareTargetsFromImporter: false
+				bareTargetsFromImporter: false,
+				esmMainRequiresPackageJSON: false
 			},
 			'pattern-trailers+strict-segments': {
 				patterns: true,
@@ -137,7 +147,8 @@ test('getCategoryFlags', function (t) {
 				strictSegments: true,
 				builtinTargets: true,
 				requireESMFinalization: false,
-				bareTargetsFromImporter: false
+				bareTargetsFromImporter: false,
+				esmMainRequiresPackageJSON: false
 			},
 			'pattern-trailers-no-dir-slash-loose-segments': {
 				patterns: true,
@@ -148,7 +159,8 @@ test('getCategoryFlags', function (t) {
 				strictSegments: false,
 				builtinTargets: false,
 				requireESMFinalization: false,
-				bareTargetsFromImporter: false
+				bareTargetsFromImporter: false,
+				esmMainRequiresPackageJSON: false
 			},
 			'pattern-trailers-no-dir-slash': {
 				patterns: true,
@@ -159,7 +171,8 @@ test('getCategoryFlags', function (t) {
 				strictSegments: true,
 				builtinTargets: true,
 				requireESMFinalization: false,
-				bareTargetsFromImporter: false
+				bareTargetsFromImporter: false,
+				esmMainRequiresPackageJSON: false
 			},
 			'pattern-trailers-no-dir-slash+module-sync': {
 				patterns: true,
@@ -170,7 +183,8 @@ test('getCategoryFlags', function (t) {
 				strictSegments: true,
 				builtinTargets: true,
 				requireESMFinalization: false,
-				bareTargetsFromImporter: false
+				bareTargetsFromImporter: false,
+				esmMainRequiresPackageJSON: false
 			},
 			'subpath-imports-slash': {
 				patterns: true,
@@ -181,7 +195,8 @@ test('getCategoryFlags', function (t) {
 				strictSegments: true,
 				builtinTargets: true,
 				requireESMFinalization: false,
-				bareTargetsFromImporter: false
+				bareTargetsFromImporter: false,
+				esmMainRequiresPackageJSON: false
 			}
 		};
 

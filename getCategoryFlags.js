@@ -94,6 +94,14 @@ var bareTargetsFromImporterCategories = {
 	'imports-dot-segments': true
 };
 
+// Categories where a bare package `imports` target naming a package's main entry (eg `"#dep": "dep"`) throws when the package directory
+// has no `package.json`, instead of falling back to its `index.js` (14.9 removed the check; the 12.19 backport never had it)
+/** @type {{ [k in Category | '__proto__']?: k extends '__proto__' ? null : true }} */
+var esmMainRequiresPackageJSONCategories = {
+	__proto__: null,
+	'imports-dot-segments': true
+};
+
 module.exports = makeGetCategoryFlags(isCategory, {
 	patterns: patternsCategories,
 	patternTrailers: patternTrailersCategories,
@@ -103,5 +111,6 @@ module.exports = makeGetCategoryFlags(isCategory, {
 	strictSegments: strictSegmentsCategories,
 	builtinTargets: builtinTargetsCategories,
 	requireESMFinalization: requireESMFinalizationCategories,
-	bareTargetsFromImporter: bareTargetsFromImporterCategories
+	bareTargetsFromImporter: bareTargetsFromImporterCategories,
+	esmMainRequiresPackageJSON: esmMainRequiresPackageJSONCategories
 });

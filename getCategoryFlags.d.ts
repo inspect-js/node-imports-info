@@ -11,6 +11,7 @@ declare namespace getCategoryFlags {
 		builtinTargets: boolean;
 		requireESMFinalization: boolean;
 		bareTargetsFromImporter: boolean;
+		esmMainRequiresPackageJSON: boolean;
 	}
 }
 

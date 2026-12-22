@@ -19,5 +19,7 @@ module.exports = makeGetFlagsForRange(getCategoriesForRange, getCategoryFlags, {
 	// `true` means a `require` target may resolve only to the exact file, with no extension or directory lookup: applies if `true` in any version
 	requireESMFinalization: 'restriction',
 	// `true` means a bare package target may resolve to a different copy of the package: applies if `true` in any version
-	bareTargetsFromImporter: 'restriction'
+	bareTargetsFromImporter: 'restriction',
+	// `true` means a bare target naming a package without a `package.json` may fail to resolve: applies if `true` in any version
+	esmMainRequiresPackageJSON: 'restriction'
 });
