@@ -31,5 +31,7 @@ module.exports = makeGetFlagsForRange(getCategoriesForRange, getCategoryFlags, {
 	// `true` means a malformed `package.json` may throw a `SyntaxError` under `require`: applies if `true` in any version
 	requireJSONSyntaxError: 'restriction',
 	// `true` means a number or boolean `imports` field may make `require` of a `#` specifier throw: applies if `true` in any version
-	requireNumberBooleanImportsThrows: 'restriction'
+	requireNumberBooleanImportsThrows: 'restriction',
+	// `true` means a trailing-slash target that is not a directory may throw `ERR_MODULE_NOT_FOUND` under `import`: applies if `true` in any version
+	importTrailingSlashNotFound: 'restriction'
 });

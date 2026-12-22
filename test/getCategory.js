@@ -90,12 +90,24 @@ test('getCategory', function (t) {
 			'v21.5.0': 'pattern-trailers-no-dir-slash-node-modules-suffix+ignore-number-boolean-imports',
 			'v21.6.0': 'pattern-trailers-no-dir-slash',
 			'v21.7.3': 'pattern-trailers-no-dir-slash',
-			'v22.11.0': 'pattern-trailers-no-dir-slash',
-			'v22.12.0': 'pattern-trailers-no-dir-slash+module-sync',
-			'v24.13.0': 'pattern-trailers-no-dir-slash+module-sync',
-			'v24.14.0': 'subpath-imports-slash',
-			'v25.3.0': 'pattern-trailers-no-dir-slash+module-sync',
-			'v25.4.0': 'subpath-imports-slash'
+			'v22.9.0': 'pattern-trailers-no-dir-slash',
+			'v22.10.0': 'pattern-trailers-no-dir-slash-trailing-slash-not-found',
+			'v22.11.0': 'pattern-trailers-no-dir-slash-trailing-slash-not-found',
+			'v22.12.0': 'pattern-trailers-no-dir-slash+module-sync-trailing-slash-not-found',
+			'v22.22.2': 'pattern-trailers-no-dir-slash+module-sync-trailing-slash-not-found',
+			'v22.22.3': 'pattern-trailers-no-dir-slash+module-sync',
+			'v22.24.0': 'pattern-trailers-no-dir-slash+module-sync',
+			'v23.0.0': 'pattern-trailers-no-dir-slash+module-sync-trailing-slash-not-found',
+			'v23.11.1': 'pattern-trailers-no-dir-slash+module-sync-trailing-slash-not-found',
+			'v24.13.0': 'pattern-trailers-no-dir-slash+module-sync-trailing-slash-not-found',
+			'v24.14.0': 'subpath-imports-slash-trailing-slash-not-found',
+			'v24.14.1': 'subpath-imports-slash-trailing-slash-not-found',
+			'v24.15.0': 'subpath-imports-slash',
+			'v25.3.0': 'pattern-trailers-no-dir-slash+module-sync-trailing-slash-not-found',
+			'v25.4.0': 'subpath-imports-slash-trailing-slash-not-found',
+			'v25.8.2': 'subpath-imports-slash-trailing-slash-not-found',
+			'v25.9.0': 'subpath-imports-slash',
+			'v26.0.0': 'subpath-imports-slash'
 		}, function (category, version) {
 			st.equal(getCategory(version), category, version + ' is in category ' + category);
 		});

@@ -18,8 +18,11 @@ var nodeAddonsCategories = {
 	'pattern-trailers-no-dir-slash-node-modules-suffix+invalid-package-config': true,
 	'pattern-trailers-no-dir-slash-node-modules-suffix+ignore-number-boolean-imports': true,
 	'pattern-trailers-no-dir-slash': true,
+	'pattern-trailers-no-dir-slash-trailing-slash-not-found': true,
 	'pattern-trailers-no-dir-slash+module-sync-node-modules-suffix': true,
 	'pattern-trailers-no-dir-slash+module-sync': true,
+	'pattern-trailers-no-dir-slash+module-sync-trailing-slash-not-found': true,
+	'subpath-imports-slash-trailing-slash-not-found': true,
 	'subpath-imports-slash': true
 };
 
@@ -29,6 +32,8 @@ var moduleSyncCategories = {
 	__proto__: null,
 	'pattern-trailers-no-dir-slash+module-sync-node-modules-suffix': true,
 	'pattern-trailers-no-dir-slash+module-sync': true,
+	'pattern-trailers-no-dir-slash+module-sync-trailing-slash-not-found': true,
+	'subpath-imports-slash-trailing-slash-not-found': true,
 	'subpath-imports-slash': true
 };
 

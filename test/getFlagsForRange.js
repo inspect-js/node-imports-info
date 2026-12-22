@@ -27,7 +27,8 @@ var polarities = {
 	esmMainRequiresPackageJSON: 'restriction',
 	importHashFragment: 'restriction',
 	requireJSONSyntaxError: 'restriction',
-	requireNumberBooleanImportsThrows: 'restriction'
+	requireNumberBooleanImportsThrows: 'restriction',
+	importTrailingSlashNotFound: 'restriction'
 };
 
 /** @type {(keyof typeof polarities)[]} */
@@ -46,7 +47,8 @@ var flagNames = [
 	'esmMainRequiresPackageJSON',
 	'importHashFragment',
 	'requireJSONSyntaxError',
-	'requireNumberBooleanImportsThrows'
+	'requireNumberBooleanImportsThrows',
+	'importTrailingSlashNotFound'
 ];
 
 test('getFlagsForRange', function (t) {
@@ -143,7 +145,8 @@ test('getFlagsForRange', function (t) {
 				esmMainRequiresPackageJSON: false,
 				importHashFragment: false,
 				requireJSONSyntaxError: false,
-				requireNumberBooleanImportsThrows: false
+				requireNumberBooleanImportsThrows: false,
+				importTrailingSlashNotFound: false
 			},
 			// spans the experimental loader (11.x) and the ESM resolver (12.0+), which treats `#` as a URL fragment
 			'< 12.19': {
@@ -161,7 +164,8 @@ test('getFlagsForRange', function (t) {
 				esmMainRequiresPackageJSON: false,
 				importHashFragment: true,
 				requireJSONSyntaxError: false,
-				requireNumberBooleanImportsThrows: false
+				requireNumberBooleanImportsThrows: false,
+				importTrailingSlashNotFound: false
 			},
 			'14.6 - 14.8': {
 				patterns: false,
@@ -178,7 +182,8 @@ test('getFlagsForRange', function (t) {
 				esmMainRequiresPackageJSON: true,
 				importHashFragment: false,
 				requireJSONSyntaxError: true,
-				requireNumberBooleanImportsThrows: true
+				requireNumberBooleanImportsThrows: true,
+				importTrailingSlashNotFound: true
 			},
 			// spans `imports-dot-segments` (which allows `.`/`..` target segments) and `^16.14 || >= 17.1` (strict segments)
 			'>= 14.6': {
@@ -196,7 +201,8 @@ test('getFlagsForRange', function (t) {
 				esmMainRequiresPackageJSON: true,
 				importHashFragment: false,
 				requireJSONSyntaxError: true,
-				requireNumberBooleanImportsThrows: true
+				requireNumberBooleanImportsThrows: true,
+				importTrailingSlashNotFound: true
 			},
 			// spans 14.8 (exact-file-only `require` targets) and 14.9 (extension and directory lookup for folder mapping targets)
 			'14.6 - 14.9': {
@@ -214,7 +220,8 @@ test('getFlagsForRange', function (t) {
 				esmMainRequiresPackageJSON: true,
 				importHashFragment: false,
 				requireJSONSyntaxError: true,
-				requireNumberBooleanImportsThrows: true
+				requireNumberBooleanImportsThrows: true,
+				importTrailingSlashNotFound: true
 			},
 			// every version has folder mappings, but only 14.9+ give their targets extension and directory lookup under `require`
 			'^14.6': {
@@ -232,7 +239,8 @@ test('getFlagsForRange', function (t) {
 				esmMainRequiresPackageJSON: true,
 				importHashFragment: false,
 				requireJSONSyntaxError: true,
-				requireNumberBooleanImportsThrows: true
+				requireNumberBooleanImportsThrows: true,
+				importTrailingSlashNotFound: true
 			},
 			'14.9 - 16': {
 				patterns: false,
@@ -249,7 +257,8 @@ test('getFlagsForRange', function (t) {
 				esmMainRequiresPackageJSON: false,
 				importHashFragment: false,
 				requireJSONSyntaxError: true,
-				requireNumberBooleanImportsThrows: true
+				requireNumberBooleanImportsThrows: true,
+				importTrailingSlashNotFound: false
 			},
 			// spans `patterns`, `pattern-trailers`, and `pattern-trailers+strict-segments`
 			'^16': {
@@ -267,7 +276,8 @@ test('getFlagsForRange', function (t) {
 				esmMainRequiresPackageJSON: false,
 				importHashFragment: false,
 				requireJSONSyntaxError: true,
-				requireNumberBooleanImportsThrows: true
+				requireNumberBooleanImportsThrows: true,
+				importTrailingSlashNotFound: false
 			},
 			'^14.19': {
 				patterns: true,
@@ -284,7 +294,8 @@ test('getFlagsForRange', function (t) {
 				esmMainRequiresPackageJSON: false,
 				importHashFragment: false,
 				requireJSONSyntaxError: true,
-				requireNumberBooleanImportsThrows: true
+				requireNumberBooleanImportsThrows: true,
+				importTrailingSlashNotFound: false
 			},
 			'16.10 - 16.13': {
 				patterns: true,
@@ -301,7 +312,8 @@ test('getFlagsForRange', function (t) {
 				esmMainRequiresPackageJSON: false,
 				importHashFragment: false,
 				requireJSONSyntaxError: true,
-				requireNumberBooleanImportsThrows: true
+				requireNumberBooleanImportsThrows: true,
+				importTrailingSlashNotFound: false
 			},
 			// spans 14.19 (`$` replacement patterns) and 16.10 (literal substitution)
 			'^14.19 || 16.10 - 16.13': {
@@ -319,7 +331,8 @@ test('getFlagsForRange', function (t) {
 				esmMainRequiresPackageJSON: false,
 				importHashFragment: false,
 				requireJSONSyntaxError: true,
-				requireNumberBooleanImportsThrows: true
+				requireNumberBooleanImportsThrows: true,
+				importTrailingSlashNotFound: false
 			},
 			'>= 16.10': {
 				patterns: true,
@@ -336,7 +349,8 @@ test('getFlagsForRange', function (t) {
 				esmMainRequiresPackageJSON: false,
 				importHashFragment: false,
 				requireJSONSyntaxError: true,
-				requireNumberBooleanImportsThrows: true
+				requireNumberBooleanImportsThrows: true,
+				importTrailingSlashNotFound: true
 			},
 			'16.14 - 16': {
 				patterns: true,
@@ -353,7 +367,8 @@ test('getFlagsForRange', function (t) {
 				esmMainRequiresPackageJSON: false,
 				importHashFragment: false,
 				requireJSONSyntaxError: true,
-				requireNumberBooleanImportsThrows: true
+				requireNumberBooleanImportsThrows: true,
+				importTrailingSlashNotFound: false
 			},
 			// spans 16.14 (strict segments, builtin targets, folder mappings) and 17.0 (none of those)
 			'16.14 - 17.0': {
@@ -371,7 +386,8 @@ test('getFlagsForRange', function (t) {
 				esmMainRequiresPackageJSON: false,
 				importHashFragment: false,
 				requireJSONSyntaxError: true,
-				requireNumberBooleanImportsThrows: true
+				requireNumberBooleanImportsThrows: true,
+				importTrailingSlashNotFound: false
 			},
 			'17.0.x': {
 				patterns: true,
@@ -388,7 +404,8 @@ test('getFlagsForRange', function (t) {
 				esmMainRequiresPackageJSON: false,
 				importHashFragment: false,
 				requireJSONSyntaxError: true,
-				requireNumberBooleanImportsThrows: true
+				requireNumberBooleanImportsThrows: true,
+				importTrailingSlashNotFound: false
 			},
 			'^17': {
 				patterns: true,
@@ -405,7 +422,8 @@ test('getFlagsForRange', function (t) {
 				esmMainRequiresPackageJSON: false,
 				importHashFragment: false,
 				requireJSONSyntaxError: true,
-				requireNumberBooleanImportsThrows: true
+				requireNumberBooleanImportsThrows: true,
+				importTrailingSlashNotFound: false
 			},
 			'>= 17.1': {
 				patterns: true,
@@ -422,7 +440,8 @@ test('getFlagsForRange', function (t) {
 				esmMainRequiresPackageJSON: false,
 				importHashFragment: false,
 				requireJSONSyntaxError: true,
-				requireNumberBooleanImportsThrows: true
+				requireNumberBooleanImportsThrows: true,
+				importTrailingSlashNotFound: true
 			},
 			// spans 20.18 and 20.19, both of which stop the scope lookup at a `node_modules`-suffixed directory
 			'^20': {
@@ -440,7 +459,8 @@ test('getFlagsForRange', function (t) {
 				esmMainRequiresPackageJSON: false,
 				importHashFragment: false,
 				requireJSONSyntaxError: true,
-				requireNumberBooleanImportsThrows: true
+				requireNumberBooleanImportsThrows: true,
+				importTrailingSlashNotFound: false
 			},
 			// includes 21.0 - 21.5, which stop the scope lookup at a `node_modules`-suffixed directory
 			'^21': {
@@ -458,7 +478,8 @@ test('getFlagsForRange', function (t) {
 				esmMainRequiresPackageJSON: false,
 				importHashFragment: false,
 				requireJSONSyntaxError: false,
-				requireNumberBooleanImportsThrows: true
+				requireNumberBooleanImportsThrows: true,
+				importTrailingSlashNotFound: false
 			},
 			// 21.5 still stops the scope lookup at a `node_modules`-suffixed directory, but ignores a number or boolean `imports` under `require`
 			'>= 21.5': {
@@ -476,7 +497,8 @@ test('getFlagsForRange', function (t) {
 				esmMainRequiresPackageJSON: false,
 				importHashFragment: false,
 				requireJSONSyntaxError: false,
-				requireNumberBooleanImportsThrows: false
+				requireNumberBooleanImportsThrows: false,
+				importTrailingSlashNotFound: true
 			},
 			'>= 21.6': {
 				patterns: true,
@@ -493,7 +515,8 @@ test('getFlagsForRange', function (t) {
 				esmMainRequiresPackageJSON: false,
 				importHashFragment: false,
 				requireJSONSyntaxError: false,
-				requireNumberBooleanImportsThrows: false
+				requireNumberBooleanImportsThrows: false,
+				importTrailingSlashNotFound: true
 			},
 			'^24.14 || >= 25.4': {
 				patterns: true,
@@ -510,7 +533,8 @@ test('getFlagsForRange', function (t) {
 				esmMainRequiresPackageJSON: false,
 				importHashFragment: false,
 				requireJSONSyntaxError: false,
-				requireNumberBooleanImportsThrows: false
+				requireNumberBooleanImportsThrows: false,
+				importTrailingSlashNotFound: true
 			},
 			// includes 25.0 - 25.3, which lack `#/` support
 			'>= 24.14': {
@@ -528,7 +552,27 @@ test('getFlagsForRange', function (t) {
 				esmMainRequiresPackageJSON: false,
 				importHashFragment: false,
 				requireJSONSyntaxError: false,
-				requireNumberBooleanImportsThrows: false
+				requireNumberBooleanImportsThrows: false,
+				importTrailingSlashNotFound: true
+			},
+			// only the 22.x, 24.x, and 25.x+ versions that have the trailing-slash `ERR_UNSUPPORTED_DIR_IMPORT` fix
+			'^22.22.3 || ^24.15 || >= 25.9': {
+				patterns: true,
+				patternTrailers: true,
+				dirSlash: false,
+				subpathSlash: false,
+				dotSegmentTargets: false,
+				strictSegments: true,
+				builtinTargets: true,
+				nodeModulesSuffix: false,
+				patternDollarExpansion: false,
+				requireESMFinalization: false,
+				bareTargetsFromImporter: false,
+				esmMainRequiresPackageJSON: false,
+				importHashFragment: false,
+				requireJSONSyntaxError: false,
+				requireNumberBooleanImportsThrows: false,
+				importTrailingSlashNotFound: false
 			},
 			'*': {
 				patterns: false,
@@ -545,7 +589,8 @@ test('getFlagsForRange', function (t) {
 				esmMainRequiresPackageJSON: true,
 				importHashFragment: true,
 				requireJSONSyntaxError: true,
-				requireNumberBooleanImportsThrows: true
+				requireNumberBooleanImportsThrows: true,
+				importTrailingSlashNotFound: true
 			}
 		};
 

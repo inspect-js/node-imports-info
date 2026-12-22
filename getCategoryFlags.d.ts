@@ -17,6 +17,7 @@ declare namespace getCategoryFlags {
 		importHashFragment: boolean;
 		requireJSONSyntaxError: boolean;
 		requireNumberBooleanImportsThrows: boolean;
+		importTrailingSlashNotFound: boolean;
 	}
 }
 
