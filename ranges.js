@@ -15,5 +15,6 @@ module.exports = {
 	'^12.20 || 14.13 - 14.18 || 15.x || 16.0 - 16.9': 'patterns', // `*` patterns added in 12.20, 14.13
 	'~12.19 || 14.9 - 14.12': 'imports', // `.`/`..` target segments rejected in 14.9 (and in 12.19)
 	'14.6 - 14.8': 'imports-dot-segments', // `imports` field added in 14.6, backported to 12.19
-	'< 12.19 || 13 - 14.5': 'pre-imports'
+	'12.0 - 12.18 || 13 - 14.5': 'pre-imports-hash-fragment', // the ESM resolver of 12.0 - 14.5 puts a `#` specifier in a URL, where `#` starts a fragment
+	'< 12': 'pre-imports'
 };

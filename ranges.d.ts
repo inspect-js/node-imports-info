@@ -12,7 +12,8 @@ declare const ranges: {
 	'^12.20 || 14.13 - 14.18 || 15.x || 16.0 - 16.9': 'patterns';
 	'~12.19 || 14.9 - 14.12': 'imports';
 	'14.6 - 14.8': 'imports-dot-segments';
-	'< 12.19 || 13 - 14.5': 'pre-imports';
+	'12.0 - 12.18 || 13 - 14.5': 'pre-imports-hash-fragment';
+	'< 12': 'pre-imports';
 };
 
 export = ranges;

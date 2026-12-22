@@ -17,7 +17,7 @@ test('getConditionsForCategory', function (t) {
 	forEach(getRangePairs(), function (pair) {
 		var category = pair[1];
 		t.test('category: ' + category, function (st) {
-			if (category === 'pre-imports') {
+			if (category === 'pre-imports' || category === 'pre-imports-hash-fragment') {
 				st.equal(
 					getConditionsForCategory(category),
 					null,

@@ -138,6 +138,15 @@ var esmMainRequiresPackageJSONCategories = {
 	'imports-dot-segments': true
 };
 
+// Categories without `imports` support where, under `import`, the ESM package lookup builds the URL `./node_modules/<name>/package.json`
+// from a `#` specifier, so the `#` starts a URL fragment: `#a` throws `ERR_MODULE_NOT_FOUND`, and `#a/b.js` resolves to `./node_modules/b.js`,
+// relative to the importing file (the ESM resolver of 12.0 - 14.5; the earlier experimental loader did not)
+/** @type {{ [k in Category | '__proto__']?: k extends '__proto__' ? null : true }} */
+var importHashFragmentCategories = {
+	__proto__: null,
+	'pre-imports-hash-fragment': true
+};
+
 module.exports = makeGetCategoryFlags(isCategory, {
 	patterns: patternsCategories,
 	patternTrailers: patternTrailersCategories,
@@ -150,5 +159,6 @@ module.exports = makeGetCategoryFlags(isCategory, {
 	patternDollarExpansion: patternDollarExpansionCategories,
 	requireESMFinalization: requireESMFinalizationCategories,
 	bareTargetsFromImporter: bareTargetsFromImporterCategories,
-	esmMainRequiresPackageJSON: esmMainRequiresPackageJSONCategories
+	esmMainRequiresPackageJSON: esmMainRequiresPackageJSONCategories,
+	importHashFragment: importHashFragmentCategories
 });

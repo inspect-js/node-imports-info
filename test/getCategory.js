@@ -54,12 +54,16 @@ test('getCategory', function (t) {
 
 	t.test('expected categories', function (st) {
 		forEach({
-			'v12.18.4': 'pre-imports',
+			'v10.24.1': 'pre-imports',
+			'v11.15.0': 'pre-imports',
+			'v12.0.0': 'pre-imports-hash-fragment',
+			'v12.18.4': 'pre-imports-hash-fragment',
 			'v12.19.0': 'imports',
 			'v12.19.1': 'imports',
 			'v12.20.0': 'patterns',
-			'v13.14.0': 'pre-imports',
-			'v14.5.0': 'pre-imports',
+			'v13.0.0': 'pre-imports-hash-fragment',
+			'v13.14.0': 'pre-imports-hash-fragment',
+			'v14.5.0': 'pre-imports-hash-fragment',
 			'v14.6.0': 'imports-dot-segments',
 			'v14.8.0': 'imports-dot-segments',
 			'v14.9.0': 'imports',

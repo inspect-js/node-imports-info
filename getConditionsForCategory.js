@@ -34,7 +34,8 @@ var moduleSyncCategories = {
 /** @type {{ [k in Category | '__proto__']?: k extends '__proto__' ? null : true }} */
 var nullCategories = {
 	__proto__: null,
-	'pre-imports': true
+	'pre-imports': true,
+	'pre-imports-hash-fragment': true
 };
 
 // categories that only support the `default` condition

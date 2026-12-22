@@ -38,6 +38,7 @@ test('getConditionsForRange', function (t) {
 	});
 
 	t.equal(getConditionsForRange('< 12.19'), null, 'a range without the imports field yields null');
+	t.equal(getConditionsForRange('< 12'), null, 'a range without the imports field yields null: < 12');
 	t.equal(getConditionsForRange('13.x'), null, 'a range without the imports field yields null: 13.x');
 	t.equal(
 		getConditionsForRange('>= 12'),
